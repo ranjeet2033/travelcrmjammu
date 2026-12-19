@@ -1,294 +1,163 @@
 @extends('layouts.travelcrm')
 
-@section('title', 'Travel Activity Prices')
+@section('title', 'Activity Prices')
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('travelcrm/assets/screens.css') }}">
+<link rel="stylesheet" href="{{ asset('travelcrm/assets/screens.css') }}">
+@include('crm.partials.services-styles')
 @endpush
 
 @section('content')
-    <div class="replica">
-        <main class="ui-0">
-            <div class="ui-1">
-                <div class="ui-2">
-                    <div class="ui-0">
-                        <h2 class="ui-3">Travel Activity Prices
-                        </h2>
-                    </div>
-                    <div class="ui-4">
-                        <div class="ui-5">
-                            <section class="ui-0" aria-label="Primary">
-                                <div class="ui-444">
-                                    <div class="ui-7">
-                                        <svg class="ui-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                            <path class="ui-9" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z">
-                                            </path>
-                                        </svg>
-                                    </div><input class="ui-154" placeholder="Search..." type="search">
-                                </div>
-                            </section>
-                        </div>
-                        <div class="ui-0">
-                            <div class="ui-321"><a class="ui-123" href="#preview">Upload Prices</a>
-                                <div class="ui-1"><a class="ui-410" href="#preview" role="button">
-                                    <svg class="ui-28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path class="ui-29" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z">
-                                        </path>
-                                    </svg></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="ui-15">
-                    <div class="ui-5">
-                    </div>
-                </div>
-            </div>
-            <div class="ui-21">
-                <div class="ui-22">
-                    <div class="ui-23">
-                        <div class="ui-24">
-                            <div class="ui-25">
-                                <p class="ui-26">Showing 50 Items
-                                </p><a class="ui-27" href="#preview" role="button">
-                                <svg class="ui-28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path class="ui-29" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99">
-                                    </path>
-                                </svg></a>
-                            </div>
-                        </div>
-                        <div class="ui-1">
-                            <div class="ui-22">
-                                <div class="ui-0">
-                                    <div class="ui-35">
-                                        <table class="ui-36">
-                                            <thead class="ui-37">
-                                                <tr class="ui-38">
-                                                    <th class="ui-39">Start Date
-                                                    </th>
-                                                    <th class="ui-40">End Date
-                                                    </th>
-                                                    <th class="ui-40">Name
-                                                    </th>
-                                                    <th class="ui-40">Service
-                                                    </th>
-                                                    <th class="ui-40">Config
-                                                    </th>
-                                                    <th class="ui-90">Price
-                                                    </th>
-                                                    <th class="ui-41">Added On
-                                                    </th>
-                                                </tr>
-                                            </thead>
-                                            <tbody class="ui-42">
-                                                <tr class="ui-38">
-                                                    <td class="ui-43">01 Nov, 2026
-                                                    </td>
-                                                    <td class="ui-49">19 Dec, 2026
-                                                    </td>
-                                                    <td class="ui-49">
-                                                        <div class="ui-55">
-                                                            <p class="ui-0">DOLPHIN BAY ATLANTIS - DOLPHIN PADDLE
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-49">
-                                                    </td>
-                                                    <td class="ui-49">Adult
-                                                    </td>
-                                                    <td class="ui-99">
-                                                        <div class="ui-391"><span class="ui-64" title="INR 432">432</span>
-                                                            <p class="ui-392">INR
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-63">
-                                                        <div class="ui-55">
-                                                            <div class="ui-0"><time class="ui-98">30 Nov, 2026</time>
-                                                            </div>
-                                                            <p class="ui-51">by Niharika
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                                <tr class="ui-38">
-                                                    <td class="ui-43">20 Dec, 2026
-                                                    </td>
-                                                    <td class="ui-49">31 Dec, 2026
-                                                    </td>
-                                                    <td class="ui-49">
-                                                        <div class="ui-55">
-                                                            <p class="ui-0">DOLPHIN BAY ATLANTIS - DOLPHIN PADDLE
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-49">
-                                                    </td>
-                                                    <td class="ui-49">Adult
-                                                    </td>
-                                                    <td class="ui-99">
-                                                        <div class="ui-391"><span class="ui-64" title="INR 522">522</span>
-                                                            <p class="ui-392">INR
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-63">
-                                                        <div class="ui-55">
-                                                            <div class="ui-0"><time class="ui-98">30 Nov, 2026</time>
-                                                            </div>
-                                                            <p class="ui-51">by Niharika
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                                <tr class="ui-38">
-                                                    <td class="ui-43">01 Nov, 2026
-                                                    </td>
-                                                    <td class="ui-49">19 Dec, 2026
-                                                    </td>
-                                                    <td class="ui-49">
-                                                        <div class="ui-55">
-                                                            <p class="ui-0">DOLPHIN BAY ATLANTIS - DOLPHIN KAYAK
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-49">
-                                                    </td>
-                                                    <td class="ui-49">Adult
-                                                    </td>
-                                                    <td class="ui-99">
-                                                        <div class="ui-391"><span class="ui-64" title="INR 432">432</span>
-                                                            <p class="ui-392">INR
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-63">
-                                                        <div class="ui-55">
-                                                            <div class="ui-0"><time class="ui-98">30 Nov, 2026</time>
-                                                            </div>
-                                                            <p class="ui-51">by Niharika
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                                <tr class="ui-38">
-                                                    <td class="ui-43">20 Dec, 2026
-                                                    </td>
-                                                    <td class="ui-49">31 Dec, 2026
-                                                    </td>
-                                                    <td class="ui-49">
-                                                        <div class="ui-55">
-                                                            <p class="ui-0">DOLPHIN BAY ATLANTIS - DOLPHIN KAYAK
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-49">
-                                                    </td>
-                                                    <td class="ui-49">Adult
-                                                    </td>
-                                                    <td class="ui-99">
-                                                        <div class="ui-391"><span class="ui-64" title="INR 522">522</span>
-                                                            <p class="ui-392">INR
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-63">
-                                                        <div class="ui-55">
-                                                            <div class="ui-0"><time class="ui-98">30 Nov, 2026</time>
-                                                            </div>
-                                                            <p class="ui-51">by Niharika
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                                <tr class="ui-38">
-                                                    <td class="ui-43">01 Nov, 2026
-                                                    </td>
-                                                    <td class="ui-49">19 Dec, 2026
-                                                    </td>
-                                                    <td class="ui-49">
-                                                        <div class="ui-55">
-                                                            <p class="ui-0">DOLPHIN BAY ATLANTIS - DOLPHIN SWIM
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-49">
-                                                    </td>
-                                                    <td class="ui-49">Adult
-                                                    </td>
-                                                    <td class="ui-99">
-                                                        <div class="ui-391"><span class="ui-64" title="INR 732">732</span>
-                                                            <p class="ui-392">INR
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-63">
-                                                        <div class="ui-55">
-                                                            <div class="ui-0"><time class="ui-98">30 Nov, 2026</time>
-                                                            </div>
-                                                            <p class="ui-51">by Niharika
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                                <tr class="ui-38">
-                                                    <td class="ui-43">20 Dec, 2026
-                                                    </td>
-                                                    <td class="ui-49">31 Dec, 2026
-                                                    </td>
-                                                    <td class="ui-49">
-                                                        <div class="ui-55">
-                                                            <p class="ui-0">DOLPHIN BAY ATLANTIS - DOLPHIN SWIM
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-49">
-                                                    </td>
-                                                    <td class="ui-49">Adult
-                                                    </td>
-                                                    <td class="ui-99">
-                                                        <div class="ui-391"><span class="ui-64" title="INR 934">934</span>
-                                                            <p class="ui-392">INR
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-63">
-                                                        <div class="ui-55">
-                                                            <div class="ui-0"><time class="ui-98">30 Nov, 2026</time>
-                                                            </div>
-                                                            <p class="ui-51">by Niharika
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="ui-109">
-                        <nav class="ui-109">
-                            <ul class="ui-110">
-                                <li class="ui-111"><a class="ui-112" title="Previous Page" href="#preview" role="button">
-                                    <svg class="ui-113" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path class="ui-114" d="M19 9l-7 7-7-7">
-                                        </path>
-                                    </svg> Previous</a>
-                                </li>
-                                <li class="ui-111"><a class="ui-115" title="Next Page" href="#preview" role="button">Next 
-                                    <svg class="ui-116" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path class="ui-117" d="M19 9l-7 7-7-7">
-                                        </path>
-                                    </svg></a>
-                                </li>
-                            </ul>
-                        </nav>
-                    </div>
-                </div>
-            </div>
-        </main>
+@php
+  $prices = $prices ?? collect();
+  $search = $search ?? '';
+  $activities = $activities ?? collect();
+@endphp
+<div class="srv-shell">
+  @include('crm.partials.services-sidebar', ['active' => 'activity-prices'])
+
+  <main class="srv-main">
+    @if(session('success'))
+      <div style="background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;padding:10px 14px;border-radius:6px;margin-bottom:14px;font-size:13px;">{{ session('success') }}</div>
+    @endif
+
+    <div class="srv-header">
+      <h1 class="srv-title">Activity Prices</h1>
+      <div class="srv-toolbar">
+        <form method="GET" action="{{ route('crm.services.activity-prices') }}" class="srv-search-box">
+          <span style="color:#94a3b8;margin-right:6px;">&#128269;</span>
+          <input type="text" name="q" value="{{ $search }}" placeholder="Search activity prices...">
+        </form>
+        <button type="button" class="srv-btn-blue" onclick="document.getElementById('addApModal').classList.add('open')">+ Add Price</button>
+      </div>
     </div>
+
+    <div class="srv-card">
+      <table class="srv-table">
+        <thead>
+          <tr>
+            <th>Activity</th>
+            <th>Season</th>
+            <th>Adult Rate</th>
+            <th>Child Rate</th>
+            <th style="text-align:right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @forelse($prices as $price)
+            <tr>
+              <td style="font-weight:600;">{{ $price->travelActivity?->title ?: '—' }}</td>
+              <td>
+                {{ $price->season_start ? $price->season_start->format('d M Y') : 'Any' }}
+                – {{ $price->season_end ? $price->season_end->format('d M Y') : 'Any' }}
+              </td>
+              <td style="font-weight:700;color:#1d4ed8;">{{ $price->currency }} {{ number_format((float) $price->adult_rate, 2) }}</td>
+              <td>{{ $price->currency }} {{ number_format((float) $price->child_rate, 2) }}</td>
+              <td style="text-align:right;white-space:nowrap;">
+                @php
+                  $payload = [
+                    'action' => route('crm.services.activity-prices.update', $price),
+                    'travel_activity_id' => $price->travel_activity_id,
+                    'season_start' => $price->season_start?->format('Y-m-d') ?? '',
+                    'season_end' => $price->season_end?->format('Y-m-d') ?? '',
+                    'adult_rate' => (float) $price->adult_rate,
+                    'child_rate' => (float) $price->child_rate,
+                    'currency' => $price->currency ?? 'INR',
+                  ];
+                @endphp
+                <button type="button" class="srv-btn-outline" data-payload="{{ json_encode($payload) }}" onclick="openEditAp(JSON.parse(this.dataset.payload))">Edit</button>
+                <form method="POST" action="{{ route('crm.services.activity-prices.destroy', $price) }}" style="display:inline;" onsubmit="return confirm('Delete this price?');">
+                  @csrf
+                  @method('DELETE')
+                  <button type="submit" class="srv-btn-danger">Delete</button>
+                </form>
+              </td>
+            </tr>
+          @empty
+            <tr><td colspan="5" style="text-align:center;padding:36px;color:#64748b;">No activity prices configured yet.</td></tr>
+          @endforelse
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<div id="addApModal" class="srv-modal-backdrop">
+  <div class="srv-modal">
+    <div class="srv-modal-hd">
+      <h3>Add Activity Price</h3>
+      <button type="button" onclick="this.closest('.srv-modal-backdrop').classList.remove('open')" style="border:none;background:none;font-size:18px;cursor:pointer;">&times;</button>
+    </div>
+    <form method="POST" action="{{ route('crm.services.activity-prices.store') }}">
+      @csrf
+      <div class="srv-modal-bd">
+        <div class="srv-form-grid">
+          <div class="srv-field">
+            <label>Activity *</label>
+            <select name="travel_activity_id" required>
+              <option value="">Select Activity</option>
+              @foreach($activities as $a)<option value="{{ $a->id }}">{{ $a->title }}</option>@endforeach
+            </select>
+          </div>
+          <div class="srv-field"><label>Currency *</label><input type="text" name="currency" value="INR" maxlength="10" required></div>
+          <div class="srv-field"><label>Season Start</label><input type="date" name="season_start"></div>
+          <div class="srv-field"><label>Season End</label><input type="date" name="season_end"></div>
+          <div class="srv-field"><label>Adult Rate *</label><input type="number" step="0.01" min="0" name="adult_rate" required></div>
+          <div class="srv-field"><label>Child Rate</label><input type="number" step="0.01" min="0" name="child_rate" value="0"></div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:12px;">
+          <button type="submit" class="srv-btn-blue">Save Price</button>
+          <button type="button" class="srv-btn-outline" onclick="this.closest('.srv-modal-backdrop').classList.remove('open')">Cancel</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="editApModal" class="srv-modal-backdrop">
+  <div class="srv-modal">
+    <div class="srv-modal-hd">
+      <h3>Edit Activity Price</h3>
+      <button type="button" onclick="this.closest('.srv-modal-backdrop').classList.remove('open')" style="border:none;background:none;font-size:18px;cursor:pointer;">&times;</button>
+    </div>
+    <form id="editApForm" method="POST">
+      @csrf
+      @method('PUT')
+      <div class="srv-modal-bd">
+        <div class="srv-form-grid">
+          <div class="srv-field">
+            <label>Activity *</label>
+            <select name="travel_activity_id" id="eapActivity" required>
+              @foreach($activities as $a)<option value="{{ $a->id }}">{{ $a->title }}</option>@endforeach
+            </select>
+          </div>
+          <div class="srv-field"><label>Currency *</label><input type="text" name="currency" id="eapCurrency" maxlength="10" required></div>
+          <div class="srv-field"><label>Season Start</label><input type="date" name="season_start" id="eapStart"></div>
+          <div class="srv-field"><label>Season End</label><input type="date" name="season_end" id="eapEnd"></div>
+          <div class="srv-field"><label>Adult Rate *</label><input type="number" step="0.01" min="0" name="adult_rate" id="eapAdult" required></div>
+          <div class="srv-field"><label>Child Rate</label><input type="number" step="0.01" min="0" name="child_rate" id="eapChild"></div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:12px;">
+          <button type="submit" class="srv-btn-blue">Update Price</button>
+          <button type="button" class="srv-btn-outline" onclick="this.closest('.srv-modal-backdrop').classList.remove('open')">Cancel</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
 @endsection
+
+@push('scripts')
+<script>
+function openEditAp(d) {
+  document.getElementById('editApForm').action = d.action;
+  document.getElementById('eapActivity').value = d.travel_activity_id;
+  document.getElementById('eapCurrency').value = d.currency;
+  document.getElementById('eapStart').value = d.season_start;
+  document.getElementById('eapEnd').value = d.season_end;
+  document.getElementById('eapAdult').value = d.adult_rate;
+  document.getElementById('eapChild').value = d.child_rate;
+  document.getElementById('editApModal').classList.add('open');
+}
+</script>
+@endpush

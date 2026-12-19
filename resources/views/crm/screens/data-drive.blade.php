@@ -3,120 +3,124 @@
 @section('title', 'Data Drive')
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('travelcrm/assets/screens.css') }}">
+<link rel="stylesheet" href="{{ asset('travelcrm/assets/screens.css') }}">
+@include('crm.partials.services-styles')
 @endpush
 
 @section('content')
-    <div class="replica">
-        <main class="ui-0">
-            <div class="ui-1">
-                <div class="ui-2">
-                    <div class="ui-0">
-                        <h2 class="ui-3">Data Drive
-                        </h2>
-                    </div>
-                    <div class="ui-4">
-                        <div class="ui-5">
-                            <section class="ui-0" aria-label="Primary">
-                                <div class="ui-460">
-                                    <div class="ui-7">
-                                        <svg class="ui-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                            <path class="ui-9" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z">
-                                            </path>
-                                        </svg>
-                                    </div><input class="ui-154" placeholder="Search..." type="search">
-                                </div>
-                            </section>
-                        </div>
-                        <div class="ui-0">
-                            <div class="ui-119">
-                                <div class="ui-1"><a class="ui-410" href="#preview" role="button">
-                                    <svg class="ui-28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path class="ui-29" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z">
-                                        </path>
-                                    </svg></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="ui-15">
-                    <div class="ui-5">
-                        <div class="ui-21">
-                            <div class="ui-22">
-                                <div class="ui-23">
-                                    <div class="ui-24">
-                                        <div class="ui-25">
-                                            <p class="ui-26">Showing 1 - 3 of 3 Items
-                                            </p><a class="ui-27" href="#preview" role="button">
-                                            <svg class="ui-28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                <path class="ui-29" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99">
-                                                </path>
-                                            </svg></a>
-                                        </div>
-                                    </div>
-                                    <div class="ui-1">
-                                        <div class="ui-22">
-                                            <div class="ui-0">
-                                                <div class="ui-131">
-                                                    <div class="ui-461">
-                                                        <div class="ui-196"><a class="ui-0" href="#preview">
-                                                            <p class="ui-187">Rajasthan Transport Jaipur
-                                                            </p></a>
-                                                            <div class="ui-51">Created by Aalok Aashish on <time class="ui-54">23 Apr, 2026</time>
-                                                            </div>
-                                                        </div>
-                                                        <div class="ui-0"><a class="ui-31" href="#preview" role="button">
-                                                            <svg class="ui-28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                                <path class="ui-29" d="M4 6h16M4 10h16M4 14h16M4 18h16">
-                                                                </path>
-                                                            </svg>
-                                                            <p class="ui-462">Total Sheets 0
-                                                            </p></a>
-                                                        </div>
-                                                    </div>
-                                                    <div class="ui-461">
-                                                        <div class="ui-196"><a class="ui-0" href="#preview">
-                                                            <p class="ui-187">India
-                                                            </p></a>
-                                                            <div class="ui-51">Created by Manoj on <time class="ui-54">18 Feb, 2026</time>
-                                                            </div>
-                                                        </div>
-                                                        <div class="ui-0"><a class="ui-31" href="#preview" role="button">
-                                                            <svg class="ui-28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                                <path class="ui-29" d="M4 6h16M4 10h16M4 14h16M4 18h16">
-                                                                </path>
-                                                            </svg>
-                                                            <p class="ui-462">Total Sheets 0
-                                                            </p></a>
-                                                        </div>
-                                                    </div>
-                                                    <div class="ui-461">
-                                                        <div class="ui-196"><a class="ui-0" href="#preview">
-                                                            <p class="ui-187">Gujarat Cab Rates
-                                                            </p></a>
-                                                            <div class="ui-51">Created by Company Admin on <time class="ui-54">2 Feb, 2026</time>
-                                                            </div>
-                                                        </div>
-                                                        <div class="ui-0"><a class="ui-31" href="#preview" role="button">
-                                                            <svg class="ui-28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                                <path class="ui-29" d="M4 6h16M4 10h16M4 14h16M4 18h16">
-                                                                </path>
-                                                            </svg>
-                                                            <p class="ui-462">Total Sheets 0
-                                                            </p></a>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </main>
+@php
+  $items = $items ?? collect();
+  $search = $search ?? '';
+  $folder = $folder ?? '';
+@endphp
+<div class="srv-shell">
+  @include('crm.partials.services-sidebar', ['active' => 'data-drive'])
+
+  <main class="srv-main">
+    @if(session('success'))
+      <div style="background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;padding:10px 14px;border-radius:6px;margin-bottom:14px;font-size:13px;">{{ session('success') }}</div>
+    @endif
+    @if($errors->any())
+      <div style="background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:10px 14px;border-radius:6px;margin-bottom:14px;font-size:13px;">{{ $errors->first() }}</div>
+    @endif
+
+    <div class="srv-header">
+      <h1 class="srv-title">Data Drive</h1>
+      <div class="srv-toolbar">
+        <form method="GET" action="{{ route('crm.services.data-drive') }}" style="display:flex;gap:8px;align-items:center;">
+          <div class="srv-search-box">
+            <span style="color:#94a3b8;margin-right:6px;">&#128269;</span>
+            <input type="text" name="q" value="{{ $search }}" placeholder="Search files & folders...">
+          </div>
+          <select name="folder" class="srv-select" onchange="this.form.submit()">
+            <option value="">All Folders</option>
+            @foreach(['General', 'Brochures', 'Contracts', 'Itineraries', 'Policies'] as $f)
+              <option value="{{ $f }}" {{ $folder === $f ? 'selected' : '' }}>{{ $f }}</option>
+            @endforeach
+          </select>
+        </form>
+        <button type="button" class="srv-btn-blue" onclick="document.getElementById('addDriveModal').classList.add('open')">+ Upload Document</button>
+      </div>
     </div>
+
+    <div class="srv-card">
+      <table class="srv-table">
+        <thead>
+          <tr>
+            <th>Document Title</th>
+            <th>Folder</th>
+            <th>File / Link</th>
+            <th>Uploaded By</th>
+            <th>Date</th>
+            <th style="text-align:right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @forelse($items as $item)
+            <tr>
+              <td>
+                <div style="font-weight:600;color:#0f172a;">{{ $item->title }}</div>
+                @if($item->description)<div class="srv-sub">{{ $item->description }}</div>@endif
+              </td>
+              <td><span class="srv-badge-off">{{ $item->code ?: 'General' }}</span></td>
+              <td>
+                @if(!empty($item->meta['file_name']))
+                  {{ $item->meta['file_name'] }}
+                @elseif(!empty($item->meta['external_url']))
+                  External Link
+                @else
+                  —
+                @endif
+              </td>
+              <td>{{ $item->created_by ?: 'System' }}</td>
+              <td>{{ $item->created_at?->format('d M, Y') }}</td>
+              <td style="text-align:right;white-space:nowrap;">
+                <a href="{{ route('crm.services.data-drive.download', $item) }}" class="srv-btn-outline">Open / Download</a>
+                <form method="POST" action="{{ route('crm.services.data-drive.destroy', $item) }}" style="display:inline;" onsubmit="return confirm('Delete this document?');">
+                  @csrf
+                  @method('DELETE')
+                  <button type="submit" class="srv-btn-danger">Delete</button>
+                </form>
+              </td>
+            </tr>
+          @empty
+            <tr><td colspan="6" style="text-align:center;padding:36px;color:#64748b;">No documents in Data Drive yet.</td></tr>
+          @endforelse
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<div id="addDriveModal" class="srv-modal-backdrop">
+  <div class="srv-modal">
+    <div class="srv-modal-hd">
+      <h3>Upload to Data Drive</h3>
+      <button type="button" onclick="this.closest('.srv-modal-backdrop').classList.remove('open')" style="border:none;background:none;font-size:18px;cursor:pointer;">&times;</button>
+    </div>
+    <form method="POST" action="{{ route('crm.services.data-drive.store') }}" enctype="multipart/form-data">
+      @csrf
+      <div class="srv-modal-bd">
+        <div class="srv-field"><label>Document Title *</label><input type="text" name="title" required></div>
+        <div class="srv-field">
+          <label>Folder</label>
+          <select name="folder">
+            <option value="General">General</option>
+            <option value="Brochures">Brochures</option>
+            <option value="Contracts">Contracts</option>
+            <option value="Itineraries">Itineraries</option>
+            <option value="Policies">Policies</option>
+          </select>
+        </div>
+        <div class="srv-field"><label>Upload File (max 10MB)</label><input type="file" name="file"></div>
+        <div class="srv-field"><label>Or External URL</label><input type="url" name="external_url" placeholder="https://..."></div>
+        <div class="srv-field"><label>Description</label><textarea name="description" rows="2"></textarea></div>
+        <div style="display:flex;gap:10px;margin-top:12px;">
+          <button type="submit" class="srv-btn-blue">Save Document</button>
+          <button type="button" class="srv-btn-outline" onclick="this.closest('.srv-modal-backdrop').classList.remove('open')">Cancel</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
 @endsection

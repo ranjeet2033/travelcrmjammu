@@ -82,6 +82,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/operational-calendar', [BookingController::class, 'operationalCalendar'])->name('operational-calendar');
         Route::get('/operational', [BookingController::class, 'operational'])->name('operational');
         Route::get('/visa', [BookingController::class, 'visaBookings'])->name('visa');
+        Route::get('/{booking}', [BookingController::class, 'show'])->whereNumber('booking')->name('show');
     });
 
     // Accounting Module
@@ -95,24 +96,62 @@ Route::middleware('auth')->group(function () {
         Route::post('/payments/{payment}/comment', [AccountingController::class, 'commentPayment'])->name('payments.comment');
         Route::delete('/payments/{payment}', [AccountingController::class, 'destroyPayment'])->name('payments.destroy');
         Route::get('/accounts', [AccountingController::class, 'accounts'])->name('accounts');
+        Route::get('/accounts/new', [AccountingController::class, 'createAccount'])->name('accounts.create');
+        Route::get('/accounts/merge', [AccountingController::class, 'mergeAccountsPage'])->name('accounts.merge');
+        Route::post('/accounts/merge', [AccountingController::class, 'mergeAccounts'])->name('accounts.merge.store');
         Route::post('/accounts', [AccountingController::class, 'storeAccount'])->name('accounts.store');
         Route::put('/accounts/{account}', [AccountingController::class, 'updateAccount'])->name('accounts.update');
         Route::delete('/accounts/{account}', [AccountingController::class, 'destroyAccount'])->name('accounts.destroy');
         Route::get('/transactions', [AccountingController::class, 'transactions'])->name('transactions');
         Route::post('/transactions', [AccountingController::class, 'storeTransaction'])->name('transactions.store');
+        Route::post('/transactions/transfer', [AccountingController::class, 'storeTransferTransaction'])->name('transactions.transfer');
         Route::get('/credit-consumption', [AccountingController::class, 'creditConsumption'])->name('credit-consumption');
+        Route::post('/credit-consumption', [AccountingController::class, 'storeCreditUsage'])->name('credit-consumption.store');
+        Route::post('/credit-consumption/topup', [AccountingController::class, 'topupWallet'])->name('credit-consumption.topup');
     });
 
     // Services Module
     Route::prefix('crm/services')->name('crm.services.')->group(function () {
         Route::get('/hotels', [ServiceController::class, 'hotels'])->name('hotels');
+        Route::get('/hotels/{hotel}', [ServiceController::class, 'showHotel'])->whereNumber('hotel')->name('hotels.show');
+        Route::post('/hotels', [ServiceController::class, 'storeHotel'])->name('hotels.store');
+        Route::put('/hotels/{hotel}', [ServiceController::class, 'updateHotel'])->name('hotels.update');
+        Route::delete('/hotels/{hotel}', [ServiceController::class, 'destroyHotel'])->name('hotels.destroy');
+
         Route::get('/hotel-prices', [ServiceController::class, 'hotelPrices'])->name('hotel-prices');
+        Route::post('/hotel-prices', [ServiceController::class, 'storeHotelPrice'])->name('hotel-prices.store');
+        Route::put('/hotel-prices/{hotelPrice}', [ServiceController::class, 'updateHotelPrice'])->name('hotel-prices.update');
+        Route::delete('/hotel-prices/{hotelPrice}', [ServiceController::class, 'destroyHotelPrice'])->name('hotel-prices.destroy');
+
         Route::get('/transport', [ServiceController::class, 'transport'])->name('transport');
+        Route::post('/transport', [ServiceController::class, 'storeTransport'])->name('transport.store');
+        Route::put('/transport/{transportService}', [ServiceController::class, 'updateTransport'])->name('transport.update');
+        Route::delete('/transport/{transportService}', [ServiceController::class, 'destroyTransport'])->name('transport.destroy');
+
         Route::get('/transport-prices', [ServiceController::class, 'transportPrices'])->name('transport-prices');
+        Route::post('/transport-prices', [ServiceController::class, 'storeTransportPrice'])->name('transport-prices.store');
+        Route::put('/transport-prices/{transportServicePrice}', [ServiceController::class, 'updateTransportPrice'])->name('transport-prices.update');
+        Route::delete('/transport-prices/{transportServicePrice}', [ServiceController::class, 'destroyTransportPrice'])->name('transport-prices.destroy');
+
         Route::get('/activities', [ServiceController::class, 'activities'])->name('activities');
+        Route::post('/activities', [ServiceController::class, 'storeActivity'])->name('activities.store');
+        Route::put('/activities/{travelActivity}', [ServiceController::class, 'updateActivity'])->name('activities.update');
+        Route::delete('/activities/{travelActivity}', [ServiceController::class, 'destroyActivity'])->name('activities.destroy');
+
         Route::get('/activity-prices', [ServiceController::class, 'activityPrices'])->name('activity-prices');
+        Route::post('/activity-prices', [ServiceController::class, 'storeActivityPrice'])->name('activity-prices.store');
+        Route::put('/activity-prices/{travelActivityPrice}', [ServiceController::class, 'updateActivityPrice'])->name('activity-prices.update');
+        Route::delete('/activity-prices/{travelActivityPrice}', [ServiceController::class, 'destroyActivityPrice'])->name('activity-prices.destroy');
+
         Route::get('/data-drive', [ServiceController::class, 'dataDrive'])->name('data-drive');
+        Route::post('/data-drive', [ServiceController::class, 'storeDataDrive'])->name('data-drive.store');
+        Route::get('/data-drive/{item}/download', [ServiceController::class, 'downloadDataDrive'])->name('data-drive.download');
+        Route::delete('/data-drive/{item}', [ServiceController::class, 'destroyDataDrive'])->name('data-drive.destroy');
+
         Route::get('/visa', [ServiceController::class, 'visa'])->name('visa');
+        Route::post('/visa', [ServiceController::class, 'storeVisa'])->name('visa.store');
+        Route::put('/visa/{visa}', [ServiceController::class, 'updateVisa'])->name('visa.update');
+        Route::delete('/visa/{visa}', [ServiceController::class, 'destroyVisa'])->name('visa.destroy');
     });
 
     // Suppliers Module
@@ -122,6 +161,11 @@ Route::middleware('auth')->group(function () {
         Route::get('/activity', [SupplierController::class, 'activity'])->name('activity');
         Route::get('/hotel', [SupplierController::class, 'hotel'])->name('hotel');
         Route::get('/visa', [SupplierController::class, 'visa'])->name('visa');
+        Route::get('/export', [SupplierController::class, 'export'])->name('export');
+        Route::get('/{supplier}', [SupplierController::class, 'show'])->whereNumber('supplier')->name('show');
+        Route::post('/', [SupplierController::class, 'store'])->name('store');
+        Route::put('/{supplier}', [SupplierController::class, 'update'])->name('update');
+        Route::delete('/{supplier}', [SupplierController::class, 'destroy'])->name('destroy');
     });
 
     // Notifications Module

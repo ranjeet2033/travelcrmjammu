@@ -10,9 +10,13 @@ class Account extends Model
     protected $fillable = [
         'name',
         'type',
+        'association',
         'currency',
         'balance',
         'account_number',
+        'description',
+        'tags',
+        'visibility',
         'is_active',
     ];
 

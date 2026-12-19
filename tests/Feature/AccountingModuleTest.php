@@ -209,7 +209,7 @@ class AccountingModuleTest extends TestCase
         $this->get(route('crm.accounting.credit-consumption'))
             ->assertOk()
             ->assertSee('Credit Consumption')
-            ->assertSee('Axis Corporate');
+            ->assertSee('Wallet Credits');
 
         // Delete account
         $this->delete(route('crm.accounting.accounts.destroy', $account))

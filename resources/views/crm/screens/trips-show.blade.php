@@ -61,6 +61,29 @@
                     </div>
                 @endif
 
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px;">
+                    <div class="ts-card" style="margin:0;padding:14px 16px;">
+                        <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;">Total Package</div>
+                        <div style="font-size:18px;font-weight:700;color:#0f172a;margin-top:4px;">INR {{ number_format((float) $t->total_amount, 0) }}</div>
+                    </div>
+                    <div class="ts-card" style="margin:0;padding:14px 16px;">
+                        <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;">Received</div>
+                        <div style="font-size:18px;font-weight:700;color:#059669;margin-top:4px;">INR {{ number_format((float) $t->received_amount, 0) }}</div>
+                    </div>
+                    <div class="ts-card" style="margin:0;padding:14px 16px;">
+                        <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;">Balance Due</div>
+                        <div style="font-size:18px;font-weight:700;color:#b45309;margin-top:4px;">INR {{ number_format((float) $t->due_amount, 0) }}</div>
+                    </div>
+                    <div class="ts-card" style="margin:0;padding:14px 16px;">
+                        <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;">Quotes / Bookings</div>
+                        <div style="font-size:18px;font-weight:700;color:#1d4ed8;margin-top:4px;">{{ $t->quotes->count() }} / {{ $t->bookings->count() }}</div>
+                    </div>
+                    <div class="ts-card" style="margin:0;padding:14px 16px;">
+                        <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;">Payments / Tasks</div>
+                        <div style="font-size:18px;font-weight:700;color:#334155;margin-top:4px;">{{ $t->payments->count() }} / {{ $t->tasks->count() }}</div>
+                    </div>
+                </div>
+
                 <div class="ts-grid">
                     <div>
                         <div class="ts-card">
@@ -123,6 +146,65 @@
                                         </tr>
                                     @empty
                                         <tr><td colspan="5" style="color:#64748b;text-align:center;padding:16px;">No quotations created yet.</td></tr>
+                                    @endforelse
+                                </tbody>
+                            </table>
+                        </div>
+
+                        {{-- Bookings --}}
+                        <div class="ts-card">
+                            <div style="display:flex;justify-content:space-between;align-items:center;">
+                                <h3 style="margin:0;font-size:15px;font-weight:700;">Bookings ({{ $t->bookings->count() }})</h3>
+                                <a href="{{ route('crm.bookings.hotels') }}" class="ts-btn-outline">Manage Bookings</a>
+                            </div>
+                            <table class="ts-table">
+                                <thead>
+                                    <tr><th>Code / Service</th><th>Type</th><th>Dates</th><th>Amount</th><th>Status</th></tr>
+                                </thead>
+                                <tbody>
+                                    @forelse ($t->bookings as $bk)
+                                        <tr>
+                                            <td>
+                                                <a href="{{ route('crm.bookings.show', $bk) }}" style="font-weight:600;color:#0284c7;text-decoration:none;">{{ $bk->booking_code ?: '#' . $bk->id }}</a>
+                                                <div style="font-size:12px;color:#64748b;">{{ $bk->title }}</div>
+                                            </td>
+                                            <td>{{ ucfirst($bk->type) }}</td>
+                                            <td>{{ optional($bk->check_in)->format('d M') ?? '—' }} – {{ optional($bk->check_out)->format('d M') ?? '—' }}</td>
+                                            <td>INR {{ number_format((float) $bk->sell_amount, 0) }}</td>
+                                            <td><span class="ts-badge">{{ ucfirst($bk->status) }}</span></td>
+                                        </tr>
+                                    @empty
+                                        <tr><td colspan="5" style="color:#64748b;text-align:center;padding:16px;">No bookings linked to this trip yet.</td></tr>
+                                    @endforelse
+                                </tbody>
+                            </table>
+                        </div>
+
+                        {{-- Payments & Instalments --}}
+                        <div class="ts-card">
+                            <div style="display:flex;justify-content:space-between;align-items:center;">
+                                <h3 style="margin:0;font-size:15px;font-weight:700;">Payments &amp; Instalments ({{ $t->payments->count() }})</h3>
+                                <a href="{{ route('crm.accounting.incoming-payments') }}" class="ts-btn-outline">Open Accounting</a>
+                            </div>
+                            <table class="ts-table">
+                                <thead>
+                                    <tr><th>Direction</th><th>Amount</th><th>Due / Paid</th><th>Reference</th><th>Status</th></tr>
+                                </thead>
+                                <tbody>
+                                    @forelse ($t->payments as $pmt)
+                                        <tr>
+                                            <td>{{ ucfirst($pmt->direction) }}</td>
+                                            <td><strong>{{ $pmt->currency ?? 'INR' }} {{ number_format((float) $pmt->amount, 0) }}</strong></td>
+                                            <td>{{ $pmt->status === 'paid' ? optional($pmt->paid_at)->format('d M, Y') : optional($pmt->due_date)->format('d M, Y') ?? '—' }}</td>
+                                            <td>{{ $pmt->reference_no ?: '—' }}</td>
+                                            <td>
+                                                <span class="ts-badge" style="{{ $pmt->status === 'paid' ? 'background:#f0fdf4;color:#16a34a;' : '' }}">
+                                                    {{ ucfirst($pmt->status) }}{{ $pmt->is_verified ? ' ✓' : '' }}
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    @empty
+                                        <tr><td colspan="5" style="color:#64748b;text-align:center;padding:16px;">No payment instalments recorded yet.</td></tr>
                                     @endforelse
                                 </tbody>
                             </table>

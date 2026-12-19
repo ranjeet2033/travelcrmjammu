@@ -3,394 +3,189 @@
 @section('title', 'Hotel Prices')
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('travelcrm/assets/screens.css') }}">
+<link rel="stylesheet" href="{{ asset('travelcrm/assets/screens.css') }}">
+@include('crm.partials.services-styles')
 @endpush
 
 @section('content')
-    <div class="replica">
-        <main class="ui-0">
-            <div class="ui-1">
-                <div class="ui-2">
-                    <div class="ui-0">
-                        <h2 class="ui-3">Hotel Prices
-                        </h2>
-                    </div>
-                    <div class="ui-4">
-                        <div class="ui-5">
-                            <section class="ui-0" aria-label="Primary">
-                                <div class="ui-422">
-                                    <div class="ui-7">
-                                        <svg class="ui-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                            <path class="ui-9" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z">
-                                            </path>
-                                        </svg>
-                                    </div><input class="ui-154" placeholder="Search..." type="search">
-                                </div>
-                            </section>
-                        </div>
-                        <div class="ui-0">
-                            <div class="ui-119"><a class="ui-123" href="#preview">Upload Prices</a>
-                                <div class="ui-1"><a class="ui-410" href="#preview" role="button">
-                                    <svg class="ui-28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path class="ui-29" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z">
-                                        </path>
-                                    </svg></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="ui-15">
-                    <div class="ui-5">
-                    </div>
-                </div>
-            </div>
-            <div class="ui-21">
-                <div class="ui-22">
-                    <div class="ui-23">
-                        <div class="ui-24">
-                            <div class="ui-25">
-                                <p class="ui-26">Showing 50 Items
-                                </p><a class="ui-27" href="#preview" role="button">
-                                <svg class="ui-28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path class="ui-29" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99">
-                                    </path>
-                                </svg></a>
-                            </div>
-                        </div>
-                        <div class="ui-1">
-                            <div class="ui-22">
-                                <div class="ui-0">
-                                    <div class="ui-35">
-                                        <table class="ui-36">
-                                            <thead class="ui-37">
-                                                <tr class="ui-38">
-                                                    <th class="ui-39">Start Date
-                                                    </th>
-                                                    <th class="ui-40">End Date
-                                                    </th>
-                                                    <th class="ui-40">Hotel
-                                                    </th>
-                                                    <th class="ui-40">Meal Plan
-                                                    </th>
-                                                    <th class="ui-40">Room Type
-                                                    </th>
-                                                    <th class="ui-90">Base Price
-                                                    </th>
-                                                    <th class="ui-90">Persons
-                                                    </th>
-                                                    <th class="ui-90">A.W.E.B.
-                                                    </th>
-                                                    <th class="ui-90">C.W.E.B.
-                                                    </th>
-                                                    <th class="ui-91">C.Wo.E.B
-                                                    </th>
-                                                </tr>
-                                            </thead>
-                                            <tbody class="ui-42">
-                                                <tr class="ui-38">
-                                                    <td class="ui-43">01 Mar, 2027
-                                                    </td>
-                                                    <td class="ui-49">31 Oct, 2027
-                                                    </td>
-                                                    <td class="ui-49">
-                                                        <div class="ui-55">
-                                                            <p class="ui-137"><a class="ui-198" href="{{ url('/screens/hotels-191731.html') }}">D Courtyard Resort</a>
-                                                            </p>
-                                                            <div class="ui-57">(Kaziranga - 2* Standard)
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-49">MAP
-                                                    </td>
-                                                    <td class="ui-49">
-                                                        <div class="ui-55">
-                                                            <p class="ui-0">Deluxe Room
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-99">
-                                                        <div class="ui-391"><span class="ui-64" title="INR 4,300">4,300</span>
-                                                            <div class="ui-104"><time class="ui-106">12 Dec</time>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-99">
-                                                        <div class="ui-391">
-                                                            <p class="ui-64">2
-                                                            </p>
-                                                            <p class="ui-104">Sachin
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-99">
-                                                        <div class="ui-391"><span class="ui-64" title="INR 1,400">1,400</span>
-                                                            <p class="ui-104">INR
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-99"><span class="ui-100" title="INR 1,400">1,400</span>
-                                                    </td>
-                                                    <td class="ui-107"><span class="ui-100" title="INR 1,000">1,000</span>
-                                                    </td>
-                                                </tr>
-                                                <tr class="ui-38">
-                                                    <td class="ui-348">01 Mar, 2027
-                                                    </td>
-                                                    <td class="ui-330">31 Oct, 2027
-                                                    </td>
-                                                    <td class="ui-330">
-                                                        <div class="ui-55">
-                                                            <p class="ui-137"><a class="ui-198" href="{{ url('/screens/hotels-191731.html') }}">D Courtyard Resort</a>
-                                                            </p>
-                                                            <div class="ui-57">(Kaziranga - 2* Standard)
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-330">MAP
-                                                    </td>
-                                                    <td class="ui-330">
-                                                        <div class="ui-55">
-                                                            <p class="ui-0">Deluxe Room
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-393">
-                                                        <div class="ui-391"><span class="ui-64" title="INR 4,300">4,300</span>
-                                                            <div class="ui-104"><time class="ui-106">12 Dec</time>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-393">
-                                                        <div class="ui-391">
-                                                            <p class="ui-64">1
-                                                            </p>
-                                                            <p class="ui-104">Sachin
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-393">
-                                                        <div class="ui-391"><span class="ui-64" title="INR 1,400">1,400</span>
-                                                            <p class="ui-104">INR
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-393"><span class="ui-100" title="INR 1,400">1,400</span>
-                                                    </td>
-                                                    <td class="ui-394"><span class="ui-100" title="INR 1,000">1,000</span>
-                                                    </td>
-                                                </tr>
-                                                <tr class="ui-38">
-                                                    <td class="ui-43">01 Mar, 2027
-                                                    </td>
-                                                    <td class="ui-49">31 Oct, 2027
-                                                    </td>
-                                                    <td class="ui-49">
-                                                        <div class="ui-55">
-                                                            <p class="ui-137"><a class="ui-198" href="{{ url('/screens/hotels-191731.html') }}">D Courtyard Resort</a>
-                                                            </p>
-                                                            <div class="ui-57">(Kaziranga - 2* Standard)
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-49">CP
-                                                    </td>
-                                                    <td class="ui-49">
-                                                        <div class="ui-55">
-                                                            <p class="ui-0">Deluxe Room
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-99">
-                                                        <div class="ui-391"><span class="ui-64" title="INR 3,400">3,400</span>
-                                                            <div class="ui-104"><time class="ui-106">12 Dec</time>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-99">
-                                                        <div class="ui-391">
-                                                            <p class="ui-64">2
-                                                            </p>
-                                                            <p class="ui-104">Sachin
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-99">
-                                                        <div class="ui-391"><span class="ui-64" title="INR 900">900</span>
-                                                            <p class="ui-104">INR
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-99"><span class="ui-100" title="INR 900">900</span>
-                                                    </td>
-                                                    <td class="ui-107"><span class="ui-100" title="INR 600">600</span>
-                                                    </td>
-                                                </tr>
-                                                <tr class="ui-38">
-                                                    <td class="ui-348">01 Mar, 2027
-                                                    </td>
-                                                    <td class="ui-330">31 Oct, 2027
-                                                    </td>
-                                                    <td class="ui-330">
-                                                        <div class="ui-55">
-                                                            <p class="ui-137"><a class="ui-198" href="{{ url('/screens/hotels-191731.html') }}">D Courtyard Resort</a>
-                                                            </p>
-                                                            <div class="ui-57">(Kaziranga - 2* Standard)
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-330">CP
-                                                    </td>
-                                                    <td class="ui-330">
-                                                        <div class="ui-55">
-                                                            <p class="ui-0">Deluxe Room
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-393">
-                                                        <div class="ui-391"><span class="ui-64" title="INR 3,400">3,400</span>
-                                                            <div class="ui-104"><time class="ui-106">12 Dec</time>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-393">
-                                                        <div class="ui-391">
-                                                            <p class="ui-64">1
-                                                            </p>
-                                                            <p class="ui-104">Sachin
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-393">
-                                                        <div class="ui-391"><span class="ui-64" title="INR 900">900</span>
-                                                            <p class="ui-104">INR
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-393"><span class="ui-100" title="INR 900">900</span>
-                                                    </td>
-                                                    <td class="ui-394"><span class="ui-100" title="INR 600">600</span>
-                                                    </td>
-                                                </tr>
-                                                <tr class="ui-38">
-                                                    <td class="ui-43">01 Dec, 2026
-                                                    </td>
-                                                    <td class="ui-49">28 Feb, 2027
-                                                    </td>
-                                                    <td class="ui-49">
-                                                        <div class="ui-55">
-                                                            <p class="ui-137"><a class="ui-198" href="{{ url('/screens/hotels-191731.html') }}">D Courtyard Resort</a>
-                                                            </p>
-                                                            <div class="ui-57">(Kaziranga - 2* Standard)
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-49">MAP
-                                                    </td>
-                                                    <td class="ui-49">
-                                                        <div class="ui-55">
-                                                            <p class="ui-0">Deluxe Room
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-99">
-                                                        <div class="ui-391"><span class="ui-64" title="INR 3,800">3,800</span>
-                                                            <div class="ui-104"><time class="ui-106">12 Dec</time>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-99">
-                                                        <div class="ui-391">
-                                                            <p class="ui-64">2
-                                                            </p>
-                                                            <p class="ui-104">Sachin
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-99">
-                                                        <div class="ui-391"><span class="ui-64" title="INR 1,200">1,200</span>
-                                                            <p class="ui-104">INR
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-99"><span class="ui-100" title="INR 1,200">1,200</span>
-                                                    </td>
-                                                    <td class="ui-107"><span class="ui-100" title="INR 800">800</span>
-                                                    </td>
-                                                </tr>
-                                                <tr class="ui-38">
-                                                    <td class="ui-348">01 Dec, 2026
-                                                    </td>
-                                                    <td class="ui-330">28 Feb, 2027
-                                                    </td>
-                                                    <td class="ui-330">
-                                                        <div class="ui-55">
-                                                            <p class="ui-137"><a class="ui-198" href="{{ url('/screens/hotels-191731.html') }}">D Courtyard Resort</a>
-                                                            </p>
-                                                            <div class="ui-57">(Kaziranga - 2* Standard)
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-330">MAP
-                                                    </td>
-                                                    <td class="ui-330">
-                                                        <div class="ui-55">
-                                                            <p class="ui-0">Deluxe Room
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-393">
-                                                        <div class="ui-391"><span class="ui-64" title="INR 3,800">3,800</span>
-                                                            <div class="ui-104"><time class="ui-106">12 Dec</time>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-393">
-                                                        <div class="ui-391">
-                                                            <p class="ui-64">1
-                                                            </p>
-                                                            <p class="ui-104">Sachin
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-393">
-                                                        <div class="ui-391"><span class="ui-64" title="INR 1,200">1,200</span>
-                                                            <p class="ui-104">INR
-                                                            </p>
-                                                        </div>
-                                                    </td>
-                                                    <td class="ui-393"><span class="ui-100" title="INR 1,200">1,200</span>
-                                                    </td>
-                                                    <td class="ui-394"><span class="ui-100" title="INR 800">800</span>
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="ui-109">
-                        <nav class="ui-109">
-                            <ul class="ui-110">
-                                <li class="ui-111"><a class="ui-112" title="Previous Page" href="#preview" role="button">
-                                    <svg class="ui-113" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path class="ui-114" d="M19 9l-7 7-7-7">
-                                        </path>
-                                    </svg> Previous</a>
-                                </li>
-                                <li class="ui-111"><a class="ui-115" title="Next Page" href="#preview" role="button">Next 
-                                    <svg class="ui-116" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path class="ui-117" d="M19 9l-7 7-7-7">
-                                        </path>
-                                    </svg></a>
-                                </li>
-                            </ul>
-                        </nav>
-                    </div>
-                </div>
-            </div>
-        </main>
+@php
+  $prices = $prices ?? collect();
+  $search = $search ?? '';
+  $hotelId = $hotelId ?? '';
+  $hotels = $hotels ?? collect();
+@endphp
+<div class="srv-shell">
+  @include('crm.partials.services-sidebar', ['active' => 'hotel-prices'])
+
+  <main class="srv-main">
+    @if(session('success'))
+      <div style="background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;padding:10px 14px;border-radius:6px;margin-bottom:14px;font-size:13px;">{{ session('success') }}</div>
+    @endif
+    @if($errors->any())
+      <div style="background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:10px 14px;border-radius:6px;margin-bottom:14px;font-size:13px;">{{ $errors->first() }}</div>
+    @endif
+
+    <div class="srv-header">
+      <h1 class="srv-title">Hotel Prices</h1>
+      <div class="srv-toolbar">
+        <form method="GET" action="{{ route('crm.services.hotel-prices') }}" style="display:flex;gap:8px;align-items:center;">
+          <div class="srv-search-box">
+            <span style="color:#94a3b8;margin-right:6px;">&#128269;</span>
+            <input type="text" name="q" value="{{ $search }}" placeholder="Search hotel, room type, meal plan...">
+          </div>
+          <select name="hotel_id" class="srv-select" onchange="this.form.submit()">
+            <option value="">All Hotels</option>
+            @foreach($hotels as $h)
+              <option value="{{ $h->id }}" {{ (string) $hotelId === (string) $h->id ? 'selected' : '' }}>{{ $h->name }}</option>
+            @endforeach
+          </select>
+        </form>
+        <button type="button" class="srv-btn-blue" onclick="document.getElementById('addHotelPriceModal').classList.add('open')">+ Add Price</button>
+      </div>
     </div>
+
+    <div class="srv-subbar">
+      <div>Showing {{ $prices->count() ? '1 - ' . $prices->count() : '0' }} of {{ $prices->count() }} Rate Cards</div>
+    </div>
+
+    <div class="srv-card">
+      <table class="srv-table">
+        <thead>
+          <tr>
+            <th>Hotel</th>
+            <th>Room Type</th>
+            <th>Meal Plan</th>
+            <th>Season</th>
+            <th>Rate</th>
+            <th>Extra Bed</th>
+            <th style="text-align:right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @forelse($prices as $price)
+            <tr>
+              <td style="font-weight:600;">{{ $price->hotel?->name ?: '—' }}</td>
+              <td>{{ $price->room_type ?: '—' }}</td>
+              <td>{{ $price->meal_plan ?: '—' }}</td>
+              <td>
+                {{ $price->season_start ? $price->season_start->format('d M Y') : 'Any' }}
+                – {{ $price->season_end ? $price->season_end->format('d M Y') : 'Any' }}
+              </td>
+              <td style="font-weight:700;color:#1d4ed8;">{{ $price->currency }} {{ number_format((float) $price->rate, 2) }}</td>
+              <td>{{ $price->currency }} {{ number_format((float) $price->extra_bed_rate, 2) }}</td>
+              <td style="text-align:right;white-space:nowrap;">
+                @php
+                  $payload = [
+                    'action' => route('crm.services.hotel-prices.update', $price),
+                    'hotel_id' => $price->hotel_id,
+                    'room_type' => $price->room_type ?? '',
+                    'meal_plan' => $price->meal_plan ?? '',
+                    'season_start' => $price->season_start?->format('Y-m-d') ?? '',
+                    'season_end' => $price->season_end?->format('Y-m-d') ?? '',
+                    'rate' => (float) $price->rate,
+                    'extra_bed_rate' => (float) $price->extra_bed_rate,
+                    'currency' => $price->currency ?? 'INR',
+                  ];
+                @endphp
+                <button type="button" class="srv-btn-outline" data-payload="{{ json_encode($payload) }}" onclick="openEditHotelPrice(JSON.parse(this.dataset.payload))">Edit</button>
+                <form method="POST" action="{{ route('crm.services.hotel-prices.destroy', $price) }}" style="display:inline;" onsubmit="return confirm('Delete this price?');">
+                  @csrf
+                  @method('DELETE')
+                  <button type="submit" class="srv-btn-danger">Delete</button>
+                </form>
+              </td>
+            </tr>
+          @empty
+            <tr><td colspan="7" style="text-align:center;padding:36px;color:#64748b;">No hotel prices configured yet.</td></tr>
+          @endforelse
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<div id="addHotelPriceModal" class="srv-modal-backdrop">
+  <div class="srv-modal">
+    <div class="srv-modal-hd">
+      <h3>Add Hotel Price</h3>
+      <button type="button" onclick="this.closest('.srv-modal-backdrop').classList.remove('open')" style="border:none;background:none;font-size:18px;cursor:pointer;">&times;</button>
+    </div>
+    <form method="POST" action="{{ route('crm.services.hotel-prices.store') }}">
+      @csrf
+      <div class="srv-modal-bd">
+        <div class="srv-form-grid">
+          <div class="srv-field">
+            <label>Hotel *</label>
+            <select name="hotel_id" required>
+              <option value="">Select Hotel</option>
+              @foreach($hotels as $h)<option value="{{ $h->id }}">{{ $h->name }}</option>@endforeach
+            </select>
+          </div>
+          <div class="srv-field"><label>Room Type *</label><input type="text" name="room_type" placeholder="Deluxe / Suite" required></div>
+          <div class="srv-field"><label>Meal Plan</label><input type="text" name="meal_plan" placeholder="MAP / CP"></div>
+          <div class="srv-field"><label>Currency *</label><input type="text" name="currency" value="INR" maxlength="10" required></div>
+          <div class="srv-field"><label>Season Start</label><input type="date" name="season_start"></div>
+          <div class="srv-field"><label>Season End</label><input type="date" name="season_end"></div>
+          <div class="srv-field"><label>Rate *</label><input type="number" step="0.01" min="0" name="rate" required></div>
+          <div class="srv-field"><label>Extra Bed Rate</label><input type="number" step="0.01" min="0" name="extra_bed_rate" value="0"></div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:12px;">
+          <button type="submit" class="srv-btn-blue">Save Price</button>
+          <button type="button" class="srv-btn-outline" onclick="this.closest('.srv-modal-backdrop').classList.remove('open')">Cancel</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="editHotelPriceModal" class="srv-modal-backdrop">
+  <div class="srv-modal">
+    <div class="srv-modal-hd">
+      <h3>Edit Hotel Price</h3>
+      <button type="button" onclick="this.closest('.srv-modal-backdrop').classList.remove('open')" style="border:none;background:none;font-size:18px;cursor:pointer;">&times;</button>
+    </div>
+    <form id="editHotelPriceForm" method="POST">
+      @csrf
+      @method('PUT')
+      <div class="srv-modal-bd">
+        <div class="srv-form-grid">
+          <div class="srv-field">
+            <label>Hotel *</label>
+            <select name="hotel_id" id="ehpHotel" required>
+              @foreach($hotels as $h)<option value="{{ $h->id }}">{{ $h->name }}</option>@endforeach
+            </select>
+          </div>
+          <div class="srv-field"><label>Room Type *</label><input type="text" name="room_type" id="ehpRoom" required></div>
+          <div class="srv-field"><label>Meal Plan</label><input type="text" name="meal_plan" id="ehpMeal"></div>
+          <div class="srv-field"><label>Currency *</label><input type="text" name="currency" id="ehpCurrency" maxlength="10" required></div>
+          <div class="srv-field"><label>Season Start</label><input type="date" name="season_start" id="ehpStart"></div>
+          <div class="srv-field"><label>Season End</label><input type="date" name="season_end" id="ehpEnd"></div>
+          <div class="srv-field"><label>Rate *</label><input type="number" step="0.01" min="0" name="rate" id="ehpRate" required></div>
+          <div class="srv-field"><label>Extra Bed Rate</label><input type="number" step="0.01" min="0" name="extra_bed_rate" id="ehpExtra"></div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:12px;">
+          <button type="submit" class="srv-btn-blue">Update Price</button>
+          <button type="button" class="srv-btn-outline" onclick="this.closest('.srv-modal-backdrop').classList.remove('open')">Cancel</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
 @endsection
+
+@push('scripts')
+<script>
+function openEditHotelPrice(d) {
+  document.getElementById('editHotelPriceForm').action = d.action;
+  document.getElementById('ehpHotel').value = d.hotel_id;
+  document.getElementById('ehpRoom').value = d.room_type;
+  document.getElementById('ehpMeal').value = d.meal_plan;
+  document.getElementById('ehpCurrency').value = d.currency;
+  document.getElementById('ehpStart').value = d.season_start;
+  document.getElementById('ehpEnd').value = d.season_end;
+  document.getElementById('ehpRate').value = d.rate;
+  document.getElementById('ehpExtra').value = d.extra_bed_rate;
+  document.getElementById('editHotelPriceModal').classList.add('open');
+}
+</script>
+@endpush

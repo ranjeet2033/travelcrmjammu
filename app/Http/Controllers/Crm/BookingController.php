@@ -235,6 +235,16 @@ class BookingController extends BaseCrmController
         ]);
     }
 
+    public function show(Booking $booking): View
+    {
+        $booking->load(['trip', 'supplier']);
+
+        return $this->renderScreen('bookings-show', [
+            'booking' => $booking,
+            'suppliers' => $this->safeCollection('suppliers', fn () => Supplier::orderBy('name')->get(['id', 'name'])),
+        ]);
+    }
+
     public function screen(string $screen): View
     {
         return $this->renderScreen($screen);
