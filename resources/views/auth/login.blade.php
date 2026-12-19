@@ -1,9 +1,9 @@
 @extends('layouts.auth')
 
-@section('title', 'Login to Sembark')
+@section('title', 'Login to JustGroup')
 
 @section('content')
-    <h1 class="sembark-card-title">Login to Sembark</h1>
+    <h1 class="sembark-card-title">Login to JustGroup</h1>
 
     <form method="POST" action="{{ route('login.submit') }}">
         @csrf

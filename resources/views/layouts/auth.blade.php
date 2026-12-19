@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>@yield('title', 'Login to Sembark') — Sembark</title>
+    <title>@yield('title', 'Login to JustGroup') — JustGroup</title>
     <link rel="stylesheet" href="{{ asset('travelcrm/assets/sembark.css') }}">
     <style>
         body.sembark-auth {
@@ -170,6 +170,11 @@
             border-radius: 3px;
             font-size: 11px;
         }
+        @media (max-width: 540px) {
+            .sembark-auth-main { padding: 20px 14px; }
+            .sembark-card { padding: 20px 18px; }
+            .sembark-input { font-size: 16px; }
+        }
     </style>
     @stack('styles')
 </head>
@@ -177,11 +182,12 @@
     <main class="sembark-auth-main">
         <a class="sembark-brand" href="{{ route('login') }}">
             <span class="sembark-brand-mark" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.2 2.18-1.1 7.48-1.56 9.93-.19 1.04-.57 1.38-.94 1.42-.8.07-1.41-.53-2.18-1.04-1.21-.8-1.9-1.3-3.08-2.08-1.36-.9-.48-1.39.3-2.2.2-.21 3.74-3.43 3.81-3.72.01-.04.02-.17-.06-.24-.08-.07-.2-.05-.29-.03-.12.03-2.06 1.31-5.82 3.84-.55.38-1.05.56-1.5.55-.49-.01-1.44-.28-2.15-.51-.87-.28-1.56-.43-1.5-.91.03-.25.38-.5 1.04-.76 4.08-1.78 6.8-2.95 8.16-3.52 3.88-1.61 4.69-1.89 5.21-1.9.12 0 .37.03.54.17.14.12.18.28.2.4z"/>
+                <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                    <rect width="32" height="32" rx="8" fill="#2563EB"/>
+                    <path d="M18 8v10.5a4.5 4.5 0 0 1-9 0h3a1.5 1.5 0 0 0 3 0V8h3Zm6 8.5c0 4.14-3.36 7.5-7.5 7.5H15v-3h1.5a4.5 4.5 0 0 0 4.5-4.5V14h3v2.5Z" fill="#fff"/>
                 </svg>
             </span>
-            <span>Sembark</span>
+            <span>JustGroup</span>
         </a>
 
         <section class="sembark-card">
@@ -208,7 +214,7 @@
     </main>
 
     <footer class="sembark-auth-footer">
-        © 2019-2026 Sembark. All rights reserved • v1.189.2 <small>demo-026b70ac5</small> • Tz: Asia/Calcutta [GMT+05:30] • ♧
+        © 2019-2026 JustGroup. All rights reserved • v1.189.2 <small>justgroup-crm</small> • Tz: Asia/Calcutta [GMT+05:30] • ♧
     </footer>
 </body>
 </html>

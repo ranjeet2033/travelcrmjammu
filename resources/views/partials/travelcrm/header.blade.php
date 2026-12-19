@@ -72,7 +72,13 @@
 </script>
 <nav class="appbar" aria-label="Main navigation">
     <a class="" href="{{ route('travelcrm.dashboard') }}">
-        <span aria-label="Sembark dashboard" class="logo"></span>
+        <span aria-label="JustGroup dashboard" class="jg-brand-inline" style="display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:700;font-size:15px;letter-spacing:.01em;">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect width="32" height="32" rx="8" fill="#2563EB"/>
+                <path d="M18 8v10.5a4.5 4.5 0 0 1-9 0h3a1.5 1.5 0 0 0 3 0V8h3Zm6 8.5c0 4.14-3.36 7.5-7.5 7.5H15v-3h1.5a4.5 4.5 0 0 0 4.5-4.5V14h3v2.5Z" fill="#fff"/>
+            </svg>
+            <span class="jg-brand-text">JustGroup</span>
+        </span>
     </a>
     <details class="" name="global-menu">
         <summary aria-label="Trips">Trips</summary>
@@ -84,7 +90,12 @@
         </div>
     </details>
     <details class="" name="global-menu">
-        <summary aria-label="Bookings">Bookings</summary>
+        <summary aria-label="Bookings">
+            <span class="desk-lbl">Bookings</span>
+            <span class="mob-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </span>
+        </summary>
         <div class="dropdown">
             <a class="" href="{{ url('/screens/hotel-bookings.html') }}">Hotel Bookings</a>
             <a class="" href="{{ url('/screens/hotel-check-in-outs.html') }}">Hotel Check-In/Outs</a>
@@ -94,7 +105,12 @@
         </div>
     </details>
     <details class="" name="global-menu">
-        <summary aria-label="Accounting">Accounting</summary>
+        <summary aria-label="Accounting">
+            <span class="desk-lbl">Accounting</span>
+            <span class="mob-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+            </span>
+        </summary>
         <div class="dropdown">
             <a class="" href="{{ url('/screens/payments-incoming.html') }}">Incoming Payments</a>
             <a class="" href="{{ url('/screens/payments-outgoing.html') }}">Outgoing Payments</a>
@@ -121,7 +137,12 @@
         </div>
     </div>
     <details class="" name="global-menu">
-        <summary aria-label="Services">Services</summary>
+        <summary aria-label="Services">
+            <span class="desk-lbl">Services</span>
+            <span class="mob-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 0 1 0 4h-.09c-.74-.02-1.25.4-1.51 1Z"/></svg>
+            </span>
+        </summary>
         <div class="dropdown">
             <a class="" href="{{ url('/screens/hotels.html') }}">Hotels</a>
             <a class="" href="{{ url('/screens/hotel-prices.html') }}">Hotel Prices</a>
@@ -134,7 +155,12 @@
         </div>
     </details>
     <details class="" name="global-menu">
-        <summary aria-label="Suppliers">Suppliers</summary>
+        <summary aria-label="Suppliers">
+            <span class="desk-lbl">Suppliers</span>
+            <span class="mob-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+        </summary>
         <div class="dropdown">
             <a class="" href="{{ url('/screens/suppliers-tour-package.html') }}">Package Suppliers</a>
             <a class="" href="{{ url('/screens/suppliers-transport.html') }}">Transport Suppliers</a>
@@ -159,8 +185,8 @@
             <span data-unread-badge style="position:absolute;top:2px;right:0;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#ef4444;color:#fff;font-size:10px;line-height:16px;text-align:center;font-weight:700;">{{ $navUnreadNotifications }}</span>
         @endif
     </a>
-    <a class="release" href="{{ url('/screens/latest-release-notes.html') }}">What’s New</a>
-    <a class="" href="{{ route('travelcrm.dashboard') }}">
+    <a class="release nav-hide-mob" href="{{ url('/screens/latest-release-notes.html') }}">What’s New</a>
+    <a class="nav-hide-mob" href="{{ route('travelcrm.dashboard') }}">
         <span class="home-icon" aria-label="Home"></span>
     </a>
     <details class="end" name="global-menu">

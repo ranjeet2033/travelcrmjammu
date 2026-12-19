@@ -23,10 +23,10 @@ class AuthPagesTest extends TestCase
     {
         $this->get('/login')
             ->assertOk()
-            ->assertSee('Login to Sembark')
+            ->assertSee('Login to JustGroup')
             ->assertSee('DEMO');
 
-        $this->get('/register')->assertOk()->assertSee('Create Sembark Account');
+        $this->get('/register')->assertOk()->assertSee('Create JustGroup Account');
         $this->get('/forgot-password')->assertOk()->assertSee('Reset Password');
         $this->get('/reset-password/sample-token?email=test@example.com')
             ->assertOk()

@@ -9,7 +9,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>@yield('title', 'Travel CRM')</title>
+    <title>@yield('title', 'JustGroup CRM')</title>
     <link rel="stylesheet" href="{{ asset('travelcrm/assets/sembark.css') }}">
     @if ($activeTheme === 'dark')
         <style>
@@ -37,6 +37,7 @@
         </style>
     @endif
     @stack('styles')
+    @include('partials.travelcrm.responsive')
 </head>
 <body>
     @include('partials.travelcrm.header')

@@ -1,5 +1,5 @@
 <footer class="basefoot">
-    © 2019-2026 Sembark. All rights reserved • v1.189.2 <small>demo-026b70ac5</small> • Tz: Asia/Calcutta [GMT+05:30] • ♧
+    © 2019-2026 JustGroup. All rights reserved • v1.189.2 <small>justgroup-crm</small> • Tz: Asia/Calcutta [GMT+05:30] • ♧
     <a class="toplink" href="{{ route('travelcrm.guide') }}">Workflow guide</a>
 </footer>
 <aside class="preview-msg" id="preview">
