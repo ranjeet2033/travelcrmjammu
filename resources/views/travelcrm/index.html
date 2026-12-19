@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard</title>
+<link rel="stylesheet" href="assets/sembark.css">
+</head>
+<body>
+<input type="checkbox" class="hidden-radio" id="defer">
+<input type="checkbox" class="hidden-radio" id="allow">
+<div class="notify">
+<i class="banner-icon">
+</i>
+<div>
+<strong>Turn on desktop notifications</strong>
+<p>Get notified of new leads, conversions, messages and followups immediately, even when this tab is closed or in the background.</p>
+</div>
+<div class="buttons">
+<label for="allow">Enable</label>
+<label for="defer">Not now</label>
+</div>
+</div>
+<div class="permission">
+<div class="dialogbox">
+<h5>Desktop notifications</h5>
+<p>Live alerts require a connected CRM session.</p>
+<label for="allow">Close</label>
+</div>
+</div>
+<nav class="appbar" aria-label="Main navigation">
+<a class="" href="index.html">
+<span aria-label="Sembark dashboard" class="logo">
+</span>
+</a>
+<details class="" name="global-menu">
+<summary aria-label="Trips">Trips</summary>
+<div class="dropdown">
+<a class="" href="screens/trips.html">Trips</a>
+<a class="" href="screens/trip-sales-reports.html">Sales Reports</a>
+<a class="" href="screens/trip-plan-requests.html">Trip Plan Requests</a>
+<a class="" href="screens/mail-messages.html">Mail Messages</a>
+</div>
+</details>
+<details class="" name="global-menu">
+<summary aria-label="Bookings">Bookings</summary>
+<div class="dropdown">
+<a class="" href="screens/hotel-bookings.html">Hotel Bookings</a>
+<a class="" href="screens/hotel-check-in-outs.html">Hotel Check-In/Outs</a>
+<a class="" href="screens/operational-bookings-calendar.html">Operational Bookings</a>
+<a class="" href="screens/trip-quote-bookings-diff.html">Quote Bookings Diff</a>
+<a class="" href="screens/visa-bookings.html">Visa Bookings NEW</a>
+</div>
+</details>
+<details class="" name="global-menu">
+<summary aria-label="Accounting">Accounting</summary>
+<div class="dropdown">
+<a class="" href="screens/payments-incoming.html">Incoming Payments</a>
+<a class="" href="screens/payments-outgoing.html">Outgoing Payments</a>
+<a class="" href="screens/trip-check-in-out-reports.html">Trip Check In/Out Report</a>
+<a class="" href="screens/accounting-accounts.html">Accounts</a>
+<a class="" href="screens/accounting-transactions.html">Transactions</a>
+<a class="" href="screens/credit-consumption.html">Credit Consumption</a>
+</div>
+</details>
+<a class="task-link" href="screens/all-tasks.html">2</a>
+<div class="tripsearch">
+<input type="search" placeholder="Search for trips..." aria-label="Search for trips" list="quick-trips">
+<datalist id="quick-trips">
+<option value="90252">
+<option value="89649">
+<option value="89576">
+<option value="88898">
+</datalist>
+<div class="search-results">
+<a class="" href="screens/trips-90252.html">90252 · Andaman</a>
+<a class="" href="screens/trips-89649.html">89649 · North East</a>
+<a class="" href="screens/trips-89576.html">89576 · Kashmir</a>
+<a class="" href="screens/trips-88898.html">88898 · Kashmir</a>
+</div>
+</div>
+<details class="" name="global-menu">
+<summary aria-label="Services">Services</summary>
+<div class="dropdown">
+<a class="" href="screens/hotels.html">Hotels</a>
+<a class="" href="screens/hotel-prices.html">Hotel Prices</a>
+<a class="" href="screens/transport-services.html">Transport</a>
+<a class="" href="screens/transport-service-prices.html">Transport Prices</a>
+<a class="" href="screens/travel-activities.html">Travel Activities</a>
+<a class="" href="screens/travel-activity-prices.html">Travel Activity Prices</a>
+<a class="" href="screens/data-drive.html">Data Drive</a>
+<a class="" href="screens/visa.html">Visa NEW</a>
+</div>
+</details>
+<details class="" name="global-menu">
+<summary aria-label="Suppliers">Suppliers</summary>
+<div class="dropdown">
+<a class="" href="screens/suppliers-tour-package.html">Package Suppliers</a>
+<a class="" href="screens/suppliers-transport.html">Transport Suppliers</a>
+<a class="" href="screens/suppliers-activity.html">Activity Suppliers</a>
+<a class="" href="screens/suppliers-hotel.html">Hotel Suppliers</a>
+<a class="" href="screens/suppliers-visa.html">Visa Suppliers</a>
+</div>
+</details>
+<a class="" href="screens/notifications.html">
+<span class="bell-icon" aria-label="Notifications">
+</span>
+</a>
+<a class="release" href="screens/latest-release-notes.html">What’s New</a>
+<a class="" href="index.html">
+<span class="home-icon" aria-label="Home">
+</span>
+</a>
+<details class="end" name="global-menu">
+<summary aria-label="Profile">
+<span class="user-icon" aria-label="Profile">
+</span>
+</summary>
+<div class="dropdown">
+<a class="" href="screens/settings.html">My Profile</a>
+<a class="" href="screens/org.html">Organization</a>
+<a class="" href="index.html">Dashboard</a>
+<a class="" href="screens/all-tasks.html">All Tasks</a>
+<a class="" href="screens/notifications.html">Notifications</a>
+<a class="" href="screens/latest-release-notes.html">What’s New</a>
+</div>
+</details>
+</nav>
+<main class="dashboard">
+<div class="grid2">
+<section class="box set">
+<input class="hidden-radio" type="radio" name="sales" id="sales0" checked>
+<input class="hidden-radio" type="radio" name="sales" id="sales1" >
+<input class="hidden-radio" type="radio" name="sales" id="sales2" >
+<div class="dashhead">
+<h2>Trip Sales Stats</h2>
+<a class="go" href="screens/trip-sales-reports.html">→</a>
+<div class="tabs">
+<label for="sales0">Today</label>
+<label for="sales1">Week</label>
+<label for="sales2">Month</label>
+</div>
+</div>
+<div class="view v1">
+<div class="metrics">
+<a class="" href="screens/trip-sales-reports.html">
+<small>Revenue</small>
+<b>
+<sup>INR</sup>6,27,490</b>
+</a>
+<a class="" href="screens/trips.html">
+<small>Leads</small>
+<b>8</b>
+</a>
+<a class="" href="screens/trip-sales-reports.html">
+<small>Quotes</small>
+<b>15</b>
+</a>
+<a class="" href="screens/trips-477ebf13.html">
+<small>Conversion</small>
+<b>6</b>
+</a>
+</div>
+</div>
+<div class="view v2">
+<div class="metrics">
+<a class="" href="screens/trip-sales-reports.html">
+<small>Revenue</small>
+<b>
+<sup>INR</sup>22,50,920</b>
+</a>
+<a class="" href="screens/trips.html">
+<small>Leads</small>
+<b>30</b>
+</a>
+<a class="" href="screens/trip-sales-reports.html">
+<small>Quotes</small>
+<b>54</b>
+</a>
+<a class="" href="screens/trips-477ebf13.html">
+<small>Conversion</small>
+<b>21</b>
+</a>
+</div>
+</div>
+<div class="view v3">
+<div class="metrics">
+<a class="" href="screens/trip-sales-reports.html">
+<small>Revenue</small>
+<b>
+<sup>INR</sup>70,54,176</b>
+</a>
+<a class="" href="screens/trips.html">
+<small>Leads</small>
+<b>97</b>
+</a>
+<a class="" href="screens/trip-sales-reports.html">
+<small>Quotes</small>
+<b>195</b>
+</a>
+<a class="" href="screens/trips-477ebf13.html">
+<small>Conversion</small>
+<b>72</b>
+</a>
+</div>
+</div>
+</section>
+<section class="box">
+<div class="dashhead">
+<h2>Pending Follow-ups</h2>
+<a class="go" href="screens/all-tasks.html">→</a>
+</div>
+<div class="metrics">
+<a class="" href="screens/all-tasks-696f8400.html">
+<small>Today　›</small>
+<b>2</b>
+</a>
+<a class="" href="screens/all-tasks-8fa9ce1a.html">
+<small>Yesterday　›</small>
+<b>3</b>
+</a>
+<a class="" href="screens/all-tasks-6a1df1c1.html">
+<small>Next 7 Days　›</small>
+<b>3</b>
+</a>
+</div>
+</section>
+</div>
+<div class="grid2 sectionrow">
+<section>
+<h3>Payments</h3>
+<div class="grid2">
+<section class="box">
+<div class="dashhead">
+<h2>Due Incoming</h2>
+<a class="go" href="screens/payments-incoming.html">→</a>
+</div>
+<div class="metrics">
+<a class="" href="screens/payments-incoming-4a3a00a1.html">
+<small>Today　›</small>
+<b>
+<sup>INR</sup>2,46,728</b>
+</a>
+<a class="" href="screens/payments-incoming-b39effb7.html">
+<small>Yesterday　›</small>
+<b>
+<sup>INR</sup>24,500</b>
+</a>
+</div>
+</section>
+<section class="box">
+<div class="dashhead">
+<h2>Due Outgoing</h2>
+<a class="go" href="screens/payments-outgoing.html">→</a>
+</div>
+<div class="metrics">
+<a class="" href="screens/payments-outgoing-3fb041a1.html">
+<small>Today　›</small>
+<b>
+<sup>INR</sup>96,900</b>
+</a>
+<a class="" href="screens/payments-outgoing-a6af9242.html">
+<small>Yesterday　›</small>
+<b>
+<sup>INR</sup>1,23,750</b>
+</a>
+</div>
+</section>
+</div>
+</section>
+<section>
+<h3>Trip Starting and Endings</h3>
+<div class="grid2">
+<section class="box">
+<div class="dashhead">
+<h2>Trips Starting</h2>
+<a class="go" href="screens/trips-ba9be503.html">→</a>
+</div>
+<div class="metrics">
+<a class="" href="screens/trips-5820d709.html">
+<small>Today　›</small>
+<b>1</b>
+</a>
+<a class="" href="screens/trips-dd200b78.html">
+<small>Yesterday　›</small>
+<b>3</b>
+</a>
+<a class="" href="screens/trips-d0df6ec6.html">
+<small>Next 7 Days　›</small>
+<b>33</b>
+</a>
+</div>
+</section>
+<section class="box">
+<div class="dashhead">
+<h2>Trips Ending</h2>
+<a class="go" href="screens/trips-ba9be503.html">→</a>
+</div>
+<div class="metrics">
+<a class="" href="screens/trips-7187ec8c.html">
+<small>Today　›</small>
+<b>2</b>
+</a>
+<a class="" href="screens/trips-35098657.html">
+<small>Tomorrow　›</small>
+<b>12</b>
+</a>
+<a class="" href="screens/trips-5471b705.html">
+<small>Prev 7 Days　›</small>
+<b>16</b>
+</a>
+</div>
+</section>
+</div>
+</section>
+</div>
+<section class="listsection">
+<h3>Live Trips with Due Payments</h3>
+<div class="box set">
+<input class="hidden-radio" type="radio" name="dues" id="dues0" checked>
+<input class="hidden-radio" type="radio" name="dues" id="dues1" >
+<input class="hidden-radio" type="radio" name="dues" id="dues2" >
+<div class="dashhead">
+<h2>Trips with Due Payments</h2>
+<a class="go" href="screens/trips-ba9be503.html">→</a>
+<div class="tabs">
+<label for="dues0">Live</label>
+<label for="dues1">Ended Yesterday</label>
+<label for="dues2">Starts in 7 Days</label>
+</div>
+</div>
+<div class="view v1">
+<div class="triplist">
+<div class="tripline">
+<div>
+<strong>Sembark Tech Pvt. Ltd. (Aditya Anand)</strong> <span class="phone">☎</span>
+<small>leadstacmecorp@gmail.com • <a class="" href="screens/trips-90252.html">90252</a>
+</small>
+</div>
+<div>Andaman<small>19 Dec • <span class="day first">First Day</span> • 4N, 5D • 4A</small>
+</div>
+<div class="balance">
+<a class="" href="screens/trips-90252-accounting-payments.html">73,730</a>
+<br>/ 1,47,460</div>
+</div>
+<div class="tripline">
+<div>
+<strong>sneha</strong> <span class="phone">☎</span>
+<small>A Tour &amp; Travel • <a class="" href="screens/trips-89649.html">89649</a>
+</small>
+</div>
+<div>North East<small>18 Dec • <span class="day ">2nd Day</span> • 5N, 6D • 4A+2C</small>
+</div>
+<div class="balance">
+<a class="" href="screens/trips-89649-accounting-payments.html">32,605</a>
+<br>/ 65,210</div>
+</div>
+<div class="tripline">
+<div>
+<strong>Mr. Piyush Dabi</strong> <span class="phone">☎</span>
+<small>RQ • <a class="" href="screens/trips-89576.html">89576</a>
+</small>
+</div>
+<div>Kashmir<small>17 Dec • <span class="day ">3rd Day</span> • 4N, 5D • 4A</small>
+</div>
+<div class="balance">
+<a class="" href="screens/trips-89576-accounting-payments.html">73,520</a>
+<br>/ 73,520</div>
+</div>
+<div class="tripline">
+<div>
+<strong>Ms. Misba</strong> <span class="phone">☎</span>
+<small>Direct Call • <a class="" href="screens/trips-88898.html">88898</a>
+</small>
+</div>
+<div>Kashmir<small>17 Dec • <span class="day ">3rd Day</span> • 5N, 6D • 4A+1C</small>
+</div>
+<div class="balance">
+<a class="" href="screens/trips-88898-accounting-payments.html">68,196</a>
+<br>/ 1,13,660</div>
+</div>
+<div class="tripline">
+<div>
+<strong>Ms. Merene Kurian</strong> <span class="phone">☎</span>
+<small>Direct Call • <a class="" href="screens/trips.html">88609</a>
+</small>
+</div>
+<div>Kerala<small>17 Dec • <span class="day ">3rd Day</span> • 5N, 6D • 4A+2C</small>
+</div>
+<div class="balance">
+<a class="" href="screens/payments-incoming.html">68,365</a>
+<br>/ 1,24,300</div>
+</div>
+<div class="tripline">
+<div>
+<strong>Mr. dilip sir</strong> <span class="phone">☎</span>
+<small>Direct Call • <a class="" href="screens/trips.html">90577</a>
+</small>
+</div>
+<div>Sikkim-Darjeeling<small>16 Dec • <span class="day ">4th Day</span> • 4N, 5D • 4A+2C</small>
+</div>
+<div class="balance">
+<a class="" href="screens/payments-incoming.html">49,840</a>
+<br>/ 62,300</div>
+</div>
+</div>
+</div>
+<div class="view v2">
+<div class="triplist">
+</div>
+</div>
+<div class="view v3">
+<div class="triplist">
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="basefoot">© 2019-2026 Sembark. All rights reserved • v1.189.2 <small>demo-026b70ac5</small> • Tz: Asia/Calcutta [GMT+05:30] • ♧ <a class="toplink" href="guide.html">Workflow guide</a>
+</footer>
+<aside class="preview-msg" id="preview">
+<div class="dialogbox">
+<h5>Static preview</h5>
+<p>This action requires the connected CRM. Use the menus to explore the available screens.</p>
+<a href="#">Close</a>
+</div>
+</aside>
+</body>
+</html>
