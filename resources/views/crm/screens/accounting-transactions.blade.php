@@ -47,9 +47,9 @@
   </aside>
 
   <main class="acc-main">
-    @if(session('success'))
+    @if(session('success', session('status')))
       <div style="background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;padding:10px 14px;border-radius:6px;margin-bottom:14px;font-size:13px;">
-        {{ session('success') }}
+        {{ session('success', session('status')) }}
       </div>
     @endif
 
@@ -78,7 +78,7 @@
         <tbody>
           @forelse($transactions as $txn)
             <tr>
-              <td>{{ $txn->occurred_at ? $txn->occurred_at->format('d M, Y H:i') : '—' }}</td>
+              <td>{{ ($txn->transaction_date ?? $txn->created_at)?->format('d M, Y') ?? '—' }}</td>
               <td style="font-weight:600;">{{ $txn->account ? $txn->account->name : '—' }}</td>
               <td>
                 <span style="padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;{{ $txn->type === 'credit' ? 'background:#f0fdf4;color:#16a34a;' : 'background:#fef2f2;color:#dc2626;' }}">

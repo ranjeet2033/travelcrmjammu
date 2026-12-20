@@ -19,6 +19,7 @@ class Booking extends Model
         'nights',
         'status',
         'voucher_status',
+        'confirmation_no',
         'amount',
         'notes',
     ];

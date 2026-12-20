@@ -59,7 +59,10 @@ class ServiceController extends BaseCrmController
 
         $recentBookings = $this->safeCollection('bookings', fn () => Booking::with('trip')
             ->where('type', 'hotel')
-            ->where('title', 'like', '%'.$hotel->name.'%')
+            ->where(function ($query) use ($hotel) {
+                $query->where('hotel_id', $hotel->id)
+                    ->orWhere(fn ($unlinked) => $unlinked->whereNull('hotel_id')->where('service_name', $hotel->name));
+            })
             ->latest()
             ->take(10)
             ->get());

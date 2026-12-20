@@ -227,7 +227,7 @@
 
         function openEditDestModal(id, name, shortName, desc, currency, ageMin, ageMax, checkin, checkout) {
             document.querySelectorAll('.dest-menu-pop').forEach(function (p) { p.classList.remove('open'); });
-            document.getElementById('editDestForm').action = '/crm/organization/destinations/' + id;
+            document.getElementById('editDestForm').action = @js(route('crm.organization.destinations.update', '__id__')).replace('__id__', id);
             document.getElementById('edName').value = name || '';
             document.getElementById('edShort').value = shortName || '';
             document.getElementById('edDesc').value = desc || '';

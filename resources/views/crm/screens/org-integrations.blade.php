@@ -266,7 +266,7 @@
                         <input id="editIntToken" name="token" type="text" placeholder="Optional API token or app password" style="width:100%;height:38px;border:1px solid #cbd5e1;border-radius:6px;padding:0 10px;font-size:13px;">
                     </div>
                     <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:16px;">
-                        <input id="editIntActive" type="checkbox" name="is_active" value="1"> Active (uncheck to Pause)
+                        <input type="hidden" name="is_active" value="0"><input id="editIntActive" type="checkbox" name="is_active" value="1"> Active (uncheck to Pause)
                     </label>
                     <div style="display:flex;gap:10px;justify-content:flex-end;">
                         <button type="button" onclick="document.getElementById('editIntegrationModal').style.display='none'" style="height:36px;padding:0 14px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;cursor:pointer;">Cancel</button>
@@ -279,7 +279,7 @@
 
     <script>
         function openEditIntegrationModal(id, title, desc, endpoint, token, isActive) {
-            document.getElementById('editIntegrationForm').action = '/crm/organization/integrations/' + id;
+            document.getElementById('editIntegrationForm').action = @js(route('crm.organization.integrations.update', '__id__')).replace('__id__', id);
             document.getElementById('editIntTitle').value = title || '';
             document.getElementById('editIntDesc').value = desc || '';
             document.getElementById('editIntEndpoint').value = endpoint || '';

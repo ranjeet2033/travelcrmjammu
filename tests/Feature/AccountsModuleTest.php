@@ -72,10 +72,12 @@ class AccountsModuleTest extends TestCase
             'amount' => 2000,
             'description' => 'TXN-123212-UPI',
             'reference_no' => 'REF-99',
+            'paid_on' => '2026-12-10',
         ])->assertRedirect();
 
         $this->assertDatabaseHas('accounts', ['id' => $selfExp->id, 'balance' => 14948]);
         $this->assertDatabaseHas('accounts', ['id' => $abc->id, 'balance' => 12000]);
+        $this->get(route('crm.accounting.transactions'))->assertOk()->assertSee('10 Dec, 2026');
 
         // Merge duplicate account into primary
         $this->get(route('crm.accounting.accounts.merge'))

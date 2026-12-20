@@ -471,7 +471,7 @@
         }
 
         function openEditTaskModal(id, title, desc, dueAt, priority, tripId, userId) {
-            document.getElementById('taskForm').action = '/crm/tasks/' + id;
+            document.getElementById('taskForm').action = @js(route('crm.tasks.update', '__id__')).replace('__id__', id);
             document.getElementById('taskFormMethod').value = 'PUT';
             document.getElementById('taskModalTitle').textContent = 'Edit Task';
             document.getElementById('tskTitle').value = title || '';

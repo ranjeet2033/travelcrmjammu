@@ -459,13 +459,13 @@
 
         function openFollowupModal(tripId) {
             document.querySelectorAll('.trp-menu-pop').forEach(function (p) { p.classList.remove('open'); });
-            document.getElementById('followupForm').action = '/crm/trips/' + tripId + '/followup';
+            document.getElementById('followupForm').action = @js(route('crm.trips.followup.store', '__id__')).replace('__id__', tripId);
             document.getElementById('followupModal').style.display = 'flex';
         }
 
         function openEditTagsModal(tripId, currentTags) {
             document.querySelectorAll('.trp-menu-pop').forEach(function (p) { p.classList.remove('open'); });
-            document.getElementById('editTagsForm').action = '/crm/trips/' + tripId + '/tags';
+            document.getElementById('editTagsForm').action = @js(route('crm.trips.tags.update', '__id__')).replace('__id__', tripId);
             const active = Array.isArray(currentTags) ? currentTags : [];
             document.querySelectorAll('#editTagsChecklist input[type="checkbox"]').forEach(function (cb) {
                 cb.checked = active.includes(cb.value);

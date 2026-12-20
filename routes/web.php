@@ -110,6 +110,11 @@ Route::middleware('auth')->group(function () {
         Route::post('/credit-consumption/topup', [AccountingController::class, 'topupWallet'])->name('credit-consumption.topup');
     });
 
+    // Direct /crm/payments aliases
+    Route::get('/crm/payments', [AccountingController::class, 'incomingPayments'])->name('crm.payments.index');
+    Route::get('/crm/payments/incoming', [AccountingController::class, 'incomingPayments'])->name('crm.payments.incoming');
+    Route::get('/crm/payments/outgoing', [AccountingController::class, 'outgoingPayments'])->name('crm.payments.outgoing');
+
     // Services Module
     Route::prefix('crm/services')->name('crm.services.')->group(function () {
         Route::get('/hotels', [ServiceController::class, 'hotels'])->name('hotels');
@@ -326,26 +331,145 @@ Route::middleware('auth')->group(function () {
     Route::get('/screens/settings-apperance', [SettingsController::class, 'appearance'])->name('travelcrm.screen.settings-appearance');
     Route::get('/screens/org.html', [OrganizationController::class, 'index'])->name('travelcrm.screen.org.html');
     Route::get('/screens/org', [OrganizationController::class, 'index'])->name('travelcrm.screen.org');
-    Route::get('/screens/org-trip-destinations.html', [OrganizationController::class, 'destinations'])->name('travelcrm.screen.org-destinations.html');
-    Route::get('/screens/org-trip-sources.html', [OrganizationController::class, 'tripSources'])->name('travelcrm.screen.org-sources.html');
-    Route::get('/screens/org-teams.html', [OrganizationController::class, 'teams'])->name('travelcrm.screen.org-teams.html');
-    Route::get('/screens/org-users.html', [OrganizationController::class, 'users'])->name('travelcrm.screen.org-users.html');
-    Route::get('/screens/org-currencies.html', [OrganizationController::class, 'currencies'])->name('travelcrm.screen.org-currencies.html');
-    Route::get('/screens/org-tax-types.html', [OrganizationController::class, 'taxTypes'])->name('travelcrm.screen.org-tax-types.html');
-    Route::get('/screens/org-cab-types.html', [OrganizationController::class, 'cabTypes'])->name('travelcrm.screen.org-cab-types.html');
-    Route::get('/screens/org-tags.html', [OrganizationController::class, 'tags'])->name('travelcrm.screen.org-tags.html');
-    Route::get('/screens/org-document-types.html', [OrganizationController::class, 'documentTypes'])->name('travelcrm.screen.org-document-types.html');
-    Route::get('/screens/org-templates.html', [OrganizationController::class, 'templates'])->name('travelcrm.screen.org-templates.html');
-    Route::get('/screens/org-profile.html', [OrganizationController::class, 'profile'])->name('travelcrm.screen.org-profile.html');
-    Route::get('/screens/org-markup.html', [OrganizationController::class, 'markup'])->name('travelcrm.screen.org-markup.html');
-    Route::get('/screens/org-automations.html', [OrganizationController::class, 'automations'])->name('travelcrm.screen.org-automations.html');
-    Route::get('/screens/org-integrations.html', [OrganizationController::class, 'integrations'])->name('travelcrm.screen.org-integrations.html');
-    Route::get('/screens/org-terms-and-conditions.html', [OrganizationController::class, 'terms'])->name('travelcrm.screen.org-terms.html');
-    Route::get('/screens/org-inclusion-exclusion-presets.html', [OrganizationController::class, 'inclusionsExclusions'])->name('travelcrm.screen.org-inclusions.html');
-    Route::get('/screens/org-customer-payment-preferences.html', [OrganizationController::class, 'customerPaymentPreferences'])->name('travelcrm.screen.org-customer-prefs.html');
-    Route::get('/screens/org-supplier-payment-preferences.html', [OrganizationController::class, 'supplierPaymentPreferences'])->name('travelcrm.screen.org-supplier-prefs.html');
-    Route::get('/screens/org-tourists.html', [OrganizationController::class, 'tourists'])->name('travelcrm.screen.org-tourists.html');
-    Route::get('/screens/org-report-activities.html', [OrganizationController::class, 'reportActivities'])->name('travelcrm.screen.org-report-activities.html');
+    foreach ([
+        'org-trip-destinations' => ['destinations', 'org-destinations'],
+        'org-trip-sources' => ['tripSources', 'org-sources'],
+        'org-teams' => ['teams', 'org-teams'],
+        'org-users' => ['users', 'org-users'],
+        'org-currencies' => ['currencies', 'org-currencies'],
+        'org-tax-types' => ['taxTypes', 'org-tax-types'],
+        'org-cab-types' => ['cabTypes', 'org-cab-types'],
+        'org-tags' => ['tags', 'org-tags'],
+        'org-document-types' => ['documentTypes', 'org-document-types'],
+        'org-templates' => ['templates', 'org-templates'],
+        'org-profile' => ['profile', 'org-profile'],
+        'org-markup' => ['markup', 'org-markup'],
+        'org-automations' => ['automations', 'org-automations'],
+        'org-integrations' => ['integrations', 'org-integrations'],
+        'org-terms-and-conditions' => ['terms', 'org-terms'],
+        'org-inclusion-exclusion-presets' => ['inclusionsExclusions', 'org-inclusions'],
+        'org-customer-payment-preferences' => ['customerPaymentPreferences', 'org-customer-prefs'],
+        'org-supplier-payment-preferences' => ['supplierPaymentPreferences', 'org-supplier-prefs'],
+        'org-tourists' => ['tourists', 'org-tourists'],
+        'org-report-activities' => ['reportActivities', 'org-report-activities'],
+    ] as $screen => [$method, $name]) {
+        Route::get("/screens/{$screen}.html", [OrganizationController::class, $method])->name("travelcrm.screen.{$name}.html");
+        Route::get("/screens/{$screen}", [OrganizationController::class, $method]);
+    }
+
+    foreach ([
+        'org-users-new' => [OrganizationController::class, 'createUser'],
+        'org-teams-new' => [OrganizationController::class, 'createTeam'],
+        'org-trip-destinations-new' => [OrganizationController::class, 'createDestination'],
+        'org-trip-sources-new' => [OrganizationController::class, 'createTripSource'],
+        'org-trip-sources-tags' => [OrganizationController::class, 'tripSourceTags'],
+        'org-trip-sources-merge' => [OrganizationController::class, 'mergeTripSourcesForm'],
+        'org-trip-sources-upload' => [OrganizationController::class, 'bulkUploadTripSourcesForm'],
+        'org-trip-sources-bulk-assign' => [OrganizationController::class, 'bulkTeamAssignForm'],
+        'org-tags-new' => [OrganizationController::class, 'createTag'],
+        'org-document-types-new' => [OrganizationController::class, 'createDocumentType'],
+        'org-automations-new' => [OrganizationController::class, 'createAutomation'],
+        'org-integrations-new' => [OrganizationController::class, 'createIntegration'],
+        'org-markup-new' => [OrganizationController::class, 'createMarkupRule'],
+        'org-terms-and-conditions-new' => [OrganizationController::class, 'createTerms'],
+        'org-inclusion-exclusion-presets-new' => [OrganizationController::class, 'createInclusionsExclusions'],
+        'org-customer-payment-preferences-new' => [OrganizationController::class, 'createCustomerPaymentPreference'],
+        'org-supplier-payment-preferences-new' => [OrganizationController::class, 'createSupplierPaymentPreference'],
+        'org-tourists-new' => [OrganizationController::class, 'createTouristProfile'],
+        'trips-new' => [TripController::class, 'create'],
+        'trips-90252-quotes' => [TripController::class, 'quotes'],
+        'accounting-accounts-new' => [AccountingController::class, 'createAccount'],
+        'accounting-accounts-merge' => [AccountingController::class, 'mergeAccountsPage'],
+        'settings-security' => [SettingsController::class, 'security'],
+        'settings-logs' => [SettingsController::class, 'logs'],
+        'latest-release-notes' => [TaskController::class, 'releaseNotes'],
+        'operational-bookings' => [BookingController::class, 'operational'],
+    ] as $screen => $action) {
+        Route::get("/screens/{$screen}", $action);
+        Route::get("/screens/{$screen}.html", $action);
+    }
+
+    // Legacy creation links open the same forms as the corresponding CRM lists.
+    foreach ([
+        'hotels-new' => [ServiceController::class, 'hotels'],
+        'transport-services-new' => [ServiceController::class, 'transport'],
+        'travel-activities-new' => [ServiceController::class, 'activities'],
+        'visa-new' => [ServiceController::class, 'visa'],
+        'suppliers-new-2e78455a' => [SupplierController::class, 'activity'],
+        'suppliers-new-771e709d' => [SupplierController::class, 'visa'],
+        'suppliers-new-a3b855f4' => [SupplierController::class, 'hotel'],
+        'suppliers-new-a626b2af' => [SupplierController::class, 'transport'],
+        'suppliers-new-c4ff3335' => [SupplierController::class, 'tourPackage'],
+    ] as $screen => $action) {
+        foreach (['', '.html'] as $suffix) {
+            Route::get("/screens/{$screen}{$suffix}", $action)->name("travelcrm.create.{$screen}{$suffix}");
+        }
+    }
+
+    // Trips, Tasks, Bookings, Accounting, Services & Suppliers dynamic screen overrides
+    Route::get('/screens/trips.html', [TripController::class, 'index']);
+    Route::get('/screens/trips', [TripController::class, 'index']);
+    Route::get('/screens/trip-sales-reports.html', [TripController::class, 'salesReports']);
+    Route::get('/screens/trip-sales-reports', [TripController::class, 'salesReports']);
+    Route::get('/screens/trip-plan-requests.html', [TripController::class, 'planRequests']);
+    Route::get('/screens/trip-plan-requests', [TripController::class, 'planRequests']);
+    Route::get('/screens/mail-messages.html', [TripController::class, 'mailMessages']);
+    Route::get('/screens/mail-messages', [TripController::class, 'mailMessages']);
+    Route::get('/screens/trip-check-in-out-reports.html', [TripController::class, 'checkInOutReports']);
+    Route::get('/screens/trip-check-in-out-reports', [TripController::class, 'checkInOutReports']);
+    Route::get('/screens/trip-quote-bookings-diff.html', [TripController::class, 'quoteBookingsDiff']);
+    Route::get('/screens/trip-quote-bookings-diff', [TripController::class, 'quoteBookingsDiff']);
+
+    Route::get('/screens/all-tasks.html', [TaskController::class, 'index']);
+    Route::get('/screens/all-tasks', [TaskController::class, 'index']);
+
+    Route::get('/screens/hotel-bookings.html', [BookingController::class, 'hotelBookings']);
+    Route::get('/screens/hotel-bookings', [BookingController::class, 'hotelBookings']);
+    Route::get('/screens/hotel-check-in-outs.html', [BookingController::class, 'hotelCheckInOuts']);
+    Route::get('/screens/hotel-check-in-outs', [BookingController::class, 'hotelCheckInOuts']);
+    Route::get('/screens/operational-bookings-calendar.html', [BookingController::class, 'operationalCalendar']);
+    Route::get('/screens/operational-bookings-calendar', [BookingController::class, 'operationalCalendar']);
+    Route::get('/screens/visa-bookings.html', [BookingController::class, 'visaBookings']);
+    Route::get('/screens/visa-bookings', [BookingController::class, 'visaBookings']);
+
+    Route::get('/screens/payments-incoming.html', [AccountingController::class, 'incomingPayments']);
+    Route::get('/screens/payments-incoming', [AccountingController::class, 'incomingPayments']);
+    Route::get('/screens/payments-outgoing.html', [AccountingController::class, 'outgoingPayments']);
+    Route::get('/screens/payments-outgoing', [AccountingController::class, 'outgoingPayments']);
+    Route::get('/screens/accounting-accounts.html', [AccountingController::class, 'accounts']);
+    Route::get('/screens/accounting-accounts', [AccountingController::class, 'accounts']);
+    Route::get('/screens/accounting-transactions.html', [AccountingController::class, 'transactions']);
+    Route::get('/screens/accounting-transactions', [AccountingController::class, 'transactions']);
+    Route::get('/screens/credit-consumption.html', [AccountingController::class, 'creditConsumption']);
+    Route::get('/screens/credit-consumption', [AccountingController::class, 'creditConsumption']);
+
+    Route::get('/screens/hotels.html', [ServiceController::class, 'hotels']);
+    Route::get('/screens/hotels', [ServiceController::class, 'hotels']);
+    Route::get('/screens/hotel-prices.html', [ServiceController::class, 'hotelPrices']);
+    Route::get('/screens/hotel-prices', [ServiceController::class, 'hotelPrices']);
+    Route::get('/screens/transport-services.html', [ServiceController::class, 'transport']);
+    Route::get('/screens/transport-services', [ServiceController::class, 'transport']);
+    Route::get('/screens/transport-service-prices.html', [ServiceController::class, 'transportPrices']);
+    Route::get('/screens/transport-service-prices', [ServiceController::class, 'transportPrices']);
+    Route::get('/screens/travel-activities.html', [ServiceController::class, 'activities']);
+    Route::get('/screens/travel-activities', [ServiceController::class, 'activities']);
+    Route::get('/screens/travel-activity-prices.html', [ServiceController::class, 'activityPrices']);
+    Route::get('/screens/travel-activity-prices', [ServiceController::class, 'activityPrices']);
+    Route::get('/screens/data-drive.html', [ServiceController::class, 'dataDrive']);
+    Route::get('/screens/data-drive', [ServiceController::class, 'dataDrive']);
+    Route::get('/screens/visa.html', [ServiceController::class, 'visa']);
+    Route::get('/screens/visa', [ServiceController::class, 'visa']);
+
+    Route::get('/screens/suppliers-tour-package.html', [SupplierController::class, 'tourPackage']);
+    Route::get('/screens/suppliers-tour-package', [SupplierController::class, 'tourPackage']);
+    Route::get('/screens/suppliers-transport.html', [SupplierController::class, 'transport']);
+    Route::get('/screens/suppliers-transport', [SupplierController::class, 'transport']);
+    Route::get('/screens/suppliers-activity.html', [SupplierController::class, 'activity']);
+    Route::get('/screens/suppliers-activity', [SupplierController::class, 'activity']);
+    Route::get('/screens/suppliers-hotel.html', [SupplierController::class, 'hotel']);
+    Route::get('/screens/suppliers-hotel', [SupplierController::class, 'hotel']);
+    Route::get('/screens/suppliers-visa.html', [SupplierController::class, 'visa']);
+    Route::get('/screens/suppliers-visa', [SupplierController::class, 'visa']);
 
     // All 139 Blade screens (supports both /screens/trips and /screens/trips.html)
     Route::get('/screens/{screen}', [TravelCrmController::class, 'screen'])

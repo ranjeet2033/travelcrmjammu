@@ -62,9 +62,8 @@ class DetailsPagesTest extends TestCase
             'supplier_id' => $supplier->id,
             'booking_code' => 'BK-777',
             'type' => 'hotel',
-            'title' => 'Dal Lake Houseboat',
-            'cost_amount' => 12000,
-            'sell_amount' => 15000,
+            'service_name' => 'Dal Lake Houseboat',
+            'amount' => 15000,
             'status' => 'booked',
         ]);
 
@@ -94,6 +93,7 @@ class DetailsPagesTest extends TestCase
             ->assertOk()
             ->assertSee('Dal Lake Houseboat')
             ->assertSee('Luxury Suite')
+            ->assertSee('BK-777')
             ->assertSee('Himalayan Stays');
 
         $this->get(route('crm.bookings.show', $booking))

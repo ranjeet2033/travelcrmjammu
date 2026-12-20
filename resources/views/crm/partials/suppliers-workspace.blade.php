@@ -13,7 +13,7 @@
   .sup-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .sup-search-box { display: flex; align-items: center; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0 10px; height: 36px; min-width: 240px; }
   .sup-search-box input { border: none; outline: none; font-size: 13px; width: 100%; background: transparent; color: #0f172a; }
-  .sup-select { height: 36px; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0 10px; font-size: 13px; background: #fff; color: #0f172a; }
+  .sup-select { height: 36px; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0 10px; font-size: 13px; background: #fff; color: #0f172a; white-space: nowrap; }
   .sup-subbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 12px; color: #64748b; }
   .sup-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 2px rgba(15,23,42,.03); }
   .sup-table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -162,7 +162,7 @@
 </div>
 
 <!-- Add Supplier Modal -->
-<div id="addSupplierModal" class="sup-modal-backdrop">
+<div id="addSupplierModal" class="sup-modal-backdrop{{ request()->routeIs('travelcrm.create.*') && ! session('success') && ! $errors->any() ? ' open' : '' }}">
   <div class="sup-modal">
     <div class="sup-modal-hd">
       <h3>Add {{ $navItems[$category]['label'] ?? '' }} Supplier</h3>

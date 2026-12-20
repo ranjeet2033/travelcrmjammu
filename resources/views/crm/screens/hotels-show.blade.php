@@ -90,9 +90,9 @@
               <tbody>
                 @forelse($recentBookings as $bk)
                   <tr>
-                    <td><a href="{{ route('crm.bookings.show', $bk) }}" style="font-weight:600;color:#0284c7;text-decoration:none;">{{ $bk->booking_code ?: '#' . $bk->id }} - {{ $bk->title }}</a></td>
+                    <td><a href="{{ route('crm.bookings.show', $bk) }}" style="font-weight:600;color:#0284c7;text-decoration:none;">{{ $bk->booking_code ?: '#' . $bk->id }} - {{ $bk->service_name }}</a></td>
                     <td>@if($bk->trip)<a href="{{ route('crm.trips.show', $bk->trip) }}" style="color:#0284c7;">{{ $bk->trip->trip_code }}</a>@else — @endif</td>
-                    <td>{{ optional($bk->check_in)->format('d M') ?? '—' }} – {{ optional($bk->check_out)->format('d M') ?? '—' }}</td>
+                    <td>{{ optional($bk->check_in_date)->format('d M') ?? '—' }} – {{ optional($bk->check_out_date)->format('d M') ?? '—' }}</td>
                     <td><span class="dt-badge">{{ ucfirst($bk->status) }}</span></td>
                   </tr>
                 @empty

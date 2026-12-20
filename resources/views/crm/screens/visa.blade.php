@@ -87,7 +87,7 @@
   </main>
 </div>
 
-<div id="addVisaModal" class="srv-modal-backdrop">
+<div id="addVisaModal" class="srv-modal-backdrop{{ request()->routeIs('travelcrm.create.*') && ! session('success') && ! $errors->any() ? ' open' : '' }}">
   <div class="srv-modal">
     <div class="srv-modal-hd">
       <h3>Add Visa Service</h3>

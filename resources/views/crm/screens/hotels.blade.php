@@ -116,7 +116,7 @@
   </main>
 </div>
 
-<div id="addHotelModal" class="srv-modal-backdrop">
+<div id="addHotelModal" class="srv-modal-backdrop{{ request()->routeIs('travelcrm.create.*') && ! session('success') && ! $errors->any() ? ' open' : '' }}">
   <div class="srv-modal">
     <div class="srv-modal-hd">
       <h3>Add Hotel</h3>

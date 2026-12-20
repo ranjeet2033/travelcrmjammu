@@ -112,6 +112,11 @@ class TripsModuleTest extends TestCase
     {
         $user = User::factory()->create();
 
+        $this->actingAs($user)->post(route('crm.organization.tourists.store'), [
+            'name' => 'Existing Tourist',
+        ])->assertSessionHasNoErrors();
+        $this->get('/screens/trips-new.html')->assertOk()->assertSee('Existing Tourist');
+
         $this->actingAs($user)->get(route('crm.trips.create'))
             ->assertOk()
             ->assertSee('New Query')
@@ -127,6 +132,7 @@ class TripsModuleTest extends TestCase
             'guest_name' => 'Anoop Rai',
             'phone_code' => '91-IN',
             'phone' => '9779212232',
+            'extra_phones' => ['0123456789', ''],
             'reference_id' => '1231231',
             'tags' => ['Hot', 'VIP'],
             'destinations' => ['Kashmir', 'Ladakh'],
@@ -140,6 +146,7 @@ class TripsModuleTest extends TestCase
         $queryTrip = Trip::where('guest_name', 'Mr. Anoop Rai')->firstOrFail();
         $this->assertSame('Kashmir, Ladakh', $queryTrip->destination);
         $this->assertSame(2, $queryTrip->children);
+        $this->assertStringContainsString('Additional phones: 0123456789', $queryTrip->notes);
         $this->assertStringContainsString('Ref: 1231231', (string) $queryTrip->notes);
 
         $csv = UploadedFile::fake()->createWithContent(

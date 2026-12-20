@@ -94,7 +94,7 @@
   </main>
 </div>
 
-<div id="addTransportModal" class="srv-modal-backdrop">
+<div id="addTransportModal" class="srv-modal-backdrop{{ request()->routeIs('travelcrm.create.*') && ! session('success') && ! $errors->any() ? ' open' : '' }}">
   <div class="srv-modal">
     <div class="srv-modal-hd">
       <h3>Add Transport Service</h3>

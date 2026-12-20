@@ -90,7 +90,7 @@
   </main>
 </div>
 
-<div id="addActivityModal" class="srv-modal-backdrop">
+<div id="addActivityModal" class="srv-modal-backdrop{{ request()->routeIs('travelcrm.create.*') && ! session('success') && ! $errors->any() ? ' open' : '' }}">
   <div class="srv-modal">
     <div class="srv-modal-hd">
       <h3>Add Activity</h3>

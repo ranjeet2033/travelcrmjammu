@@ -83,7 +83,7 @@ class TripController extends BaseCrmController
             'sources' => $this->safeCollection('trip_sources', fn () => TripSource::orderBy('name')->get(['id', 'name'])),
             'users' => $this->safeCollection('users', fn () => User::orderBy('name')->get(['id', 'name'])),
             'tags' => $this->safeCollection('tags', fn () => Tag::orderBy('name')->get(['id', 'name', 'color'])),
-            'touristProfiles' => $this->safeCollection('organization_items', fn () => OrganizationItem::where('module', 'tourist-profiles')->latest()->take(50)->get(['id', 'title', 'meta'])),
+            'touristProfiles' => $this->safeCollection('organization_items', fn () => OrganizationItem::where('module', 'tourists')->orderByDesc('id')->get(['title', 'meta'])),
         ]);
     }
 
@@ -95,6 +95,8 @@ class TripController extends BaseCrmController
             'email' => ['nullable', 'email', 'max:255'],
             'phone_code' => ['nullable', 'string', 'max:20'],
             'phone' => ['nullable', 'string', 'max:40'],
+            'extra_phones' => ['nullable', 'array'],
+            'extra_phones.*' => ['nullable', 'string', 'max:40'],
             'destination' => ['nullable', 'string', 'max:255'],
             'destinations' => ['nullable', 'array'],
             'destinations.*' => ['string', 'max:120'],
@@ -143,6 +145,10 @@ class TripController extends BaseCrmController
         $received = (float) ($validated['received_amount'] ?? 0);
 
         $extraParts = [];
+        $extraPhones = array_filter($validated['extra_phones'] ?? [], fn ($phone) => $phone !== null && $phone !== '');
+        if ($extraPhones !== []) {
+            $extraParts[] = 'Additional phones: '.implode(', ', $extraPhones);
+        }
         if (! empty($validated['reference_id'])) {
             $extraParts[] = 'Ref: '.$validated['reference_id'];
         }
@@ -597,7 +603,7 @@ class TripController extends BaseCrmController
 
         if (Schema::hasTable('mail_messages')) {
             MailMessage::create([
-                'trip_id' => $validated['trip_id'] ?: null,
+                'trip_id' => $validated['trip_id'] ?? null,
                 'user_id' => $request->user()?->id,
                 'direction' => 'outbound',
                 'from_email' => $request->user()?->email ?? 'noreply@sembark.com',

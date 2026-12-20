@@ -474,7 +474,7 @@
         }
 
         function openEditRateModal(id, from, to, globalRate, markup, rate, isFixed) {
-            document.getElementById('exchangeRateForm').action = '/crm/organization/exchange-rates/' + id;
+            document.getElementById('exchangeRateForm').action = @js(route('crm.organization.exchange-rates.update', '__id__')).replace('__id__', id);
             document.getElementById('rateFormMethod').value = 'PUT';
             document.getElementById('rateModalTitle').textContent = 'Edit Exchange Rate';
             document.getElementById('rateFrom').value = from;

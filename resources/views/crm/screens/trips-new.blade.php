@@ -319,8 +319,8 @@
                     <div>
                         <div style="margin-bottom:14px;max-width:340px;" class="nq-dropdown-wrap">
                             <label class="nq-label">Query Source</label>
-                            <input type="hidden" name="trip_source_id" id="nqSourceId" value="">
-                            <input type="text" id="nqSourceSearch" class="nq-input" placeholder="Type to search..." autocomplete="off" onfocus="openDropdown('nqSourceMenu')" oninput="filterDropdown('nqSourceMenu', this.value)">
+                            <input type="hidden" name="trip_source_id" id="nqSourceId" value="{{ old('trip_source_id') }}">
+                            <input type="text" id="nqSourceSearch" value="{{ ($sources ?? collect())->firstWhere('id', old('trip_source_id'))?->name }}" class="nq-input" placeholder="Type to search..." autocomplete="off" onfocus="openDropdown('nqSourceMenu')" oninput="document.getElementById('nqSourceId').value='';filterDropdown('nqSourceMenu', this.value)">
                             <div id="nqSourceMenu" class="nq-dropdown">
                                 @forelse (($sources ?? collect()) as $src)
                                     <button type="button" class="nq-opt" data-label="{{ strtolower($src->name) }}" onclick="selectSource({{ $src->id }}, @js($src->name))">{{ $src->name }}</button>
@@ -339,14 +339,14 @@
                             <div>
                                 <label class="nq-label">Sales Team</label>
                                 <button type="button" id="salesTeamBtn" class="nq-you-btn" onclick="document.getElementById('salesTeamSelectWrap').style.display='block';this.style.display='none';">
-                                    <span>You</span>
+                                    <span>{{ ($users ?? collect())->firstWhere('id', old('assigned_user_id'))?->name ?? 'You' }}</span>
                                     <span>&#9998;</span>
                                 </button>
                                 <div id="salesTeamSelectWrap" style="display:none;min-width:190px;">
                                     <select name="assigned_user_id" class="nq-select">
                                         <option value="">You ({{ auth()->user()?->name ?? 'Admin' }})</option>
                                         @foreach (($users ?? collect()) as $u)
-                                            <option value="{{ $u->id }}">{{ $u->name }}</option>
+                                            <option value="{{ $u->id }}" @selected(old('assigned_user_id') == $u->id)>{{ $u->name }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -360,7 +360,7 @@
                             <div id="nqTagMenu" class="nq-dropdown">
                                 @forelse (($tags ?? collect()) as $tg)
                                     <label class="nq-opt" data-label="{{ strtolower($tg->name) }}">
-                                        <input type="checkbox" name="tags[]" value="{{ $tg->name }}" onchange="renderCheckboxPills('nqTagMenu', 'nqTagPills')">
+                                        <input type="checkbox" name="tags[]" value="{{ $tg->name }}" @checked(in_array($tg->name, (array) old('tags', []), true)) onchange="renderCheckboxPills('nqTagMenu', 'nqTagPills')">
                                         <span>{{ $tg->name }}</span>
                                     </label>
                                 @empty
@@ -378,15 +378,15 @@
                         <p class="nq-sec-desc">Please provide basic details such as destination, duration etc. along with number of adults and children with ages</p>
                     </div>
                     <div>
-                        <div style="display:grid;grid-template-columns:1fr 1fr 130px;gap:12px;margin-bottom:14px;">
+                        <div class="nq-grid-3" style="display:grid;grid-template-columns:1fr 1fr 130px;gap:12px;margin-bottom:14px;">
                             <div class="nq-dropdown-wrap">
                                 <label class="nq-label">Destinations</label>
                                 <div id="nqDestPills" class="nq-pills"></div>
-                                <input type="text" name="destination" class="nq-input" placeholder="Type to search..." autocomplete="off" onfocus="openDropdown('nqDestMenu')" oninput="filterDropdown('nqDestMenu', this.value)">
+                                <input type="text" name="destination" value="{{ old('destination') }}" class="nq-input" placeholder="Type to search..." autocomplete="off" onfocus="openDropdown('nqDestMenu')" oninput="filterDropdown('nqDestMenu', this.value)">
                                 <div id="nqDestMenu" class="nq-dropdown">
                                     @foreach (($destinations ?? collect()) as $dest)
                                         <label class="nq-opt" data-label="{{ strtolower($dest->name) }}">
-                                            <input type="checkbox" name="destinations[]" value="{{ $dest->name }}" onchange="renderCheckboxPills('nqDestMenu', 'nqDestPills')">
+                                            <input type="checkbox" name="destinations[]" value="{{ $dest->name }}" @checked(in_array($dest->name, (array) old('destinations', []), true)) onchange="renderCheckboxPills('nqDestMenu', 'nqDestPills')">
                                             <span>{{ $dest->name }}</span>
                                         </label>
                                     @endforeach
@@ -429,7 +429,7 @@
                         <p class="nq-sec-desc">Please provide name and phone number(s).</p>
                     </div>
                     <div>
-                        <div style="display:grid;grid-template-columns:160px minmax(0,1fr);gap:12px;margin-bottom:14px;max-width:420px;">
+                        <div class="nq-grid-2" style="display:grid;grid-template-columns:160px minmax(0,1fr);gap:12px;margin-bottom:14px;max-width:420px;">
                             <div>
                                 <label class="nq-label">Salutation</label>
                                 <input name="salutation" type="text" value="{{ old('salutation') }}" placeholder="e.g. Mr." class="nq-input">
@@ -445,10 +445,10 @@
                             <div id="nqPhonesWrap" style="display:flex;flex-direction:column;gap:8px;">
                                 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
                                     <select name="phone_code" class="nq-select" style="width:95px;">
-                                        <option value="91-IN">91-IN</option>
-                                        <option value="971-AE">971-AE</option>
-                                        <option value="1-US">1-US</option>
-                                        <option value="44-UK">44-UK</option>
+                                        <option value="91-IN" @selected(old('phone_code', '91-IN') === '91-IN')>91-IN</option>
+                                        <option value="971-AE" @selected(old('phone_code', '91-IN') === '971-AE')>971-AE</option>
+                                        <option value="1-US" @selected(old('phone_code', '91-IN') === '1-US')>1-US</option>
+                                        <option value="44-UK" @selected(old('phone_code', '91-IN') === '44-UK')>44-UK</option>
                                     </select>
                                     <input id="nqGuestPhone" name="phone" type="text" value="{{ old('phone') }}" placeholder="e.g. 9779212232" oninput="checkExistingProfiles()" class="nq-input" style="width:170px;">
                                     <button type="button" class="nq-icon-sq" onclick="addExtraPhoneField()" title="Add another phone">+</button>
@@ -457,12 +457,12 @@
                                 </div>
                             </div>
 
-                            <div id="nqEmailRow" style="display:none;margin-top:10px;max-width:340px;">
+                            <div id="nqEmailRow" style="display:{{ old('email') ? 'block' : 'none' }};margin-top:10px;max-width:340px;">
                                 <label class="nq-label">Email <span>(optional)</span></label>
                                 <input id="nqGuestEmail" name="email" type="email" value="{{ old('email') }}" placeholder="guest@example.com" oninput="checkExistingProfiles()" class="nq-input">
                             </div>
 
-                            <div id="nqLocationRow" style="display:none;margin-top:10px;max-width:340px;">
+                            <div id="nqLocationRow" style="display:{{ old('guest_location') ? 'block' : 'none' }};margin-top:10px;max-width:340px;">
                                 <label class="nq-label">City / Location <span>(optional)</span></label>
                                 <input name="guest_location" type="text" value="{{ old('guest_location') }}" placeholder="e.g. Delhi, Mumbai" class="nq-input">
                             </div>
@@ -561,19 +561,21 @@
             document.getElementById('nqDurationText').textContent = n + ' ' + (n === 1 ? 'Night' : 'Nights') + ', ' + d + ' Days';
         }
 
-        function addChildAgeInput() {
+        function addChildAgeInput(value = '') {
             const wrap = document.getElementById('nqChildrenAges');
             const box = document.createElement('div');
             box.style.cssText = 'display:inline-flex;align-items:center;gap:4px;';
             box.innerHTML = '<input type="number" name="child_ages[]" min="0" max="18" placeholder="Age" class="nq-input" style="width:68px;"><button type="button" onclick="this.parentElement.remove()" style="border:0;background:none;color:#dc2626;cursor:pointer;">&times;</button>';
+            box.querySelector('input').value = value;
             wrap.insertBefore(box, wrap.lastElementChild);
         }
 
-        function addExtraPhoneField() {
+        function addExtraPhoneField(value = '') {
             const wrap = document.getElementById('nqPhonesWrap');
             const row = document.createElement('div');
             row.style.cssText = 'display:flex;gap:8px;align-items:center;';
-            row.innerHTML = '<input type="text" placeholder="Additional phone" class="nq-input" style="width:273px;"><button type="button" onclick="this.parentElement.remove()" style="border:0;background:none;color:#dc2626;cursor:pointer;">&times;</button>';
+            row.innerHTML = '<input type="tel" name="extra_phones[]" maxlength="40" placeholder="Additional phone" class="nq-input" style="width:273px;"><button type="button" onclick="this.parentElement.remove()" style="border:0;background:none;color:#dc2626;cursor:pointer;">&times;</button>';
+            row.querySelector('input').value = value;
             wrap.appendChild(row);
         }
 
@@ -598,6 +600,14 @@
                 ? ('Matched existing tourist profile: ' + match.name + (match.phone ? ' (' + match.phone + ')' : ''))
                 : 'No matching existing tourist profile found yet.';
         }
+
+        const previousPhones = @js(array_values((array) old('extra_phones', [])));
+        const previousAges = @js(array_values((array) old('child_ages', [])));
+        previousPhones.forEach(addExtraPhoneField);
+        previousAges.forEach(addChildAgeInput);
+        renderCheckboxPills('nqTagMenu', 'nqTagPills');
+        renderCheckboxPills('nqDestMenu', 'nqDestPills');
+        updateDurationText();
 
         document.addEventListener('click', function (e) {
             document.querySelectorAll('.nq-dropdown-wrap').forEach(function (wrap) {

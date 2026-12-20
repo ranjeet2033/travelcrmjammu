@@ -237,7 +237,7 @@
                     <input name="token" type="text" style="width:100%;height:38px;border:1px solid #cbd5e1;border-radius:6px;padding:0 10px;font-size:13px;">
                 </div>
                 <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:16px;">
-                    <input type="checkbox" name="is_active" value="1" checked> Enable immediately
+                    <input type="hidden" name="is_active" value="0"><input type="checkbox" name="is_active" value="1" checked> Enable immediately
                 </label>
                 <div style="display:flex;gap:10px;justify-content:flex-end;">
                     <button type="button" onclick="document.getElementById('providerModal').style.display='none'" style="height:36px;padding:0 14px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;cursor:pointer;">Cancel</button>

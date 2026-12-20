@@ -484,7 +484,7 @@
         }
 
         function openEditBookingModal(id, name, status, voucher, checkIn, nights, amount, notes) {
-            document.getElementById('bookingForm').action = '/crm/bookings/' + id;
+            document.getElementById('bookingForm').action = @js(route('crm.bookings.update', '__id__')).replace('__id__', id);
             document.getElementById('bkMethod').value = 'PUT';
             document.getElementById('bkModalTitle').textContent = 'Update Booking';
             document.getElementById('bkTripRow').style.display = 'none';

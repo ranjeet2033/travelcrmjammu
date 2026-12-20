@@ -2,9 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Models\Destination;
 use App\Models\Hotel;
 use App\Models\HotelPrice;
 use App\Models\OrganizationItem;
+use App\Models\Supplier;
 use App\Models\TransportService;
 use App\Models\TransportServicePrice;
 use App\Models\TravelActivity;
@@ -28,8 +30,31 @@ class ServicesModuleTest extends TestCase
 
     public function test_hotels_and_hotel_prices_crud(): void
     {
+        $destination = Destination::create([
+            'name' => 'Kashmir',
+            'short_name' => 'KSH',
+            'currency' => 'INR',
+            'country' => 'India',
+        ]);
+
+        $supplier = Supplier::create([
+            'name' => 'Valley Hotels Group',
+            'category' => 'hotel',
+            'is_active' => true,
+        ]);
+
+        // Both named route and /screens/hotels.html must populate Destination and Supplier dropdowns
+        foreach ([route('crm.services.hotels'), '/screens/hotels.html'] as $url) {
+            $this->get($url)
+                ->assertOk()
+                ->assertSee('Kashmir')
+                ->assertSee('Valley Hotels Group');
+        }
+
         $this->post(route('crm.services.hotels.store'), [
             'name' => 'Grand Gulmarg Resort',
+            'destination_id' => $destination->id,
+            'supplier_id' => $supplier->id,
             'star_rating' => 5,
             'city' => 'Gulmarg',
             'meal_plan' => 'MAP',

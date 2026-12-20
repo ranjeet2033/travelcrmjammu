@@ -166,11 +166,11 @@
                                         <tr>
                                             <td>
                                                 <a href="{{ route('crm.bookings.show', $bk) }}" style="font-weight:600;color:#0284c7;text-decoration:none;">{{ $bk->booking_code ?: '#' . $bk->id }}</a>
-                                                <div style="font-size:12px;color:#64748b;">{{ $bk->title }}</div>
+                                                <div style="font-size:12px;color:#64748b;">{{ $bk->service_name }}</div>
                                             </td>
                                             <td>{{ ucfirst($bk->type) }}</td>
-                                            <td>{{ optional($bk->check_in)->format('d M') ?? '—' }} – {{ optional($bk->check_out)->format('d M') ?? '—' }}</td>
-                                            <td>INR {{ number_format((float) $bk->sell_amount, 0) }}</td>
+                                            <td>{{ optional($bk->check_in_date)->format('d M') ?? '—' }} – {{ optional($bk->check_out_date)->format('d M') ?? '—' }}</td>
+                                            <td>INR {{ number_format((float) $bk->amount, 0) }}</td>
                                             <td><span class="ts-badge">{{ ucfirst($bk->status) }}</span></td>
                                         </tr>
                                     @empty

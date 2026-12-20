@@ -254,7 +254,7 @@ class OrganizationController extends BaseCrmController
         $meta = [
             'short_name' => $validated['short_name'],
             'official_name' => $validated['official_name'],
-            'color_theme' => $validated['color_theme'] ?: 'teal',
+            'color_theme' => ($validated['color_theme'] ?? null) ?: 'teal',
             'destinations' => $destinationsText,
             'support_phone' => $phone,
             'helpline_remarks' => $validated['helpline_remarks'] ?? null,
@@ -308,7 +308,7 @@ class OrganizationController extends BaseCrmController
         $brandMeta = [
             'short_name' => $validated['short_name'],
             'official_name' => $validated['official_name'],
-            'color_theme' => $validated['color_theme'] ?: 'teal',
+            'color_theme' => ($validated['color_theme'] ?? null) ?: 'teal',
             'destinations' => $validated['destinations'] ?? null,
             'support_phone' => $validated['support_phone'] ?? null,
             'helpline_remarks' => $validated['helpline_remarks'] ?? null,
@@ -741,7 +741,7 @@ class OrganizationController extends BaseCrmController
                 'short_name' => $short !== '' ? strtoupper($short) : strtoupper(substr($validated['name'], 0, 6)),
                 'currency' => strtoupper(trim((string) ($validated['currency'] ?? 'INR'))) ?: 'INR',
                 'region' => $validated['region'] ?? null,
-                'country' => $validated['country'] ?: 'India',
+                'country' => ($validated['country'] ?? null) ?: 'India',
             ]);
         }
 
@@ -788,8 +788,8 @@ class OrganizationController extends BaseCrmController
             $payload['description'] = $validated['description'] ?? null;
             $payload['child_age_min'] = $validated['child_age_min'] ?? ($destination->child_age_min ?? 6);
             $payload['child_age_max'] = $validated['child_age_max'] ?? ($destination->child_age_max ?? 18);
-            $payload['checkin_time'] = $validated['checkin_time'] ?: ($destination->checkin_time ?? '12:00 PM');
-            $payload['checkout_time'] = $validated['checkout_time'] ?: ($destination->checkout_time ?? '11:00 AM');
+            $payload['checkin_time'] = ($validated['checkin_time'] ?? null) ?: ($destination->checkin_time ?? '12:00 PM');
+            $payload['checkout_time'] = ($validated['checkout_time'] ?? null) ?: ($destination->checkout_time ?? '11:00 AM');
             $payload['contact_numbers'] = $validated['contact_numbers'] ?? $destination->contact_numbers;
         }
 
@@ -1371,7 +1371,7 @@ class OrganizationController extends BaseCrmController
                 ['code' => strtoupper($validated['code'])],
                 [
                     'name' => $validated['name'],
-                    'symbol' => $validated['symbol'] ?: '₹',
+                    'symbol' => ($validated['symbol'] ?? null) ?: '₹',
                     'exchange_rate' => $validated['exchange_rate'] ?? 1,
                 ]
             );
@@ -1670,7 +1670,7 @@ class OrganizationController extends BaseCrmController
         ]);
 
         if (Schema::hasTable('tags')) {
-            $payload = ['color' => $validated['color'] ?: '#2563eb'];
+            $payload = ['color' => ($validated['color'] ?? null) ?: '#2563eb'];
             if (Schema::hasColumn('tags', 'description')) {
                 $payload['description'] = $validated['description'] ?? null;
             }
@@ -1928,7 +1928,7 @@ class OrganizationController extends BaseCrmController
         if (Schema::hasTable('templates')) {
             Template::create([
                 'name' => $validated['name'],
-                'type' => $validated['type'] ?: 'email',
+                'type' => ($validated['type'] ?? null) ?: 'email',
                 'subject' => $validated['subject'] ?? null,
                 'body' => $validated['body'] ?? null,
             ]);
@@ -2796,7 +2796,7 @@ class OrganizationController extends BaseCrmController
             OrganizationItem::create([
                 'module' => 'tourists',
                 'title' => $displayName,
-                'code' => $validated['phone'] ? trim(($validated['phone_code'] ?? '91-IN').' '.$validated['phone']) : null,
+                'code' => ! empty($validated['phone']) ? trim(($validated['phone_code'] ?? '91-IN').' '.$validated['phone']) : null,
                 'description' => $validated['origin_city'] ?? null,
                 'meta' => $validated,
                 'created_by' => $request->user()?->name ?? 'Company Admin',

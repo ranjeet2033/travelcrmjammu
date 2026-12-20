@@ -9,7 +9,12 @@
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
-    # Forward all requests to public/
-    RewriteCond %{REQUEST_URI} !^/public/
-    RewriteRule ^(.*)$ public/$1 [L]
+    # Let the public directory handle requests made directly to it.
+    RewriteRule ^public(?:/|$) - [L]
+
+    RewriteRule ^(travelcrm/.*|uploads/.*|build/.*|favicon\.ico|robots\.txt)$ public/$1 [L]
+
+    # Keep the front controller at the application's URL base under htdocs.
+    RewriteRule ^index\.php$ - [L]
+    RewriteRule ^ index.php [L]
 </IfModule>

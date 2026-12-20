@@ -164,6 +164,7 @@ class BookingController extends BaseCrmController
     public function update(Request $request, Booking $booking): RedirectResponse
     {
         $validated = $request->validate([
+            'confirmation_no' => ['nullable', 'string', 'max:120'],
             'service_name' => ['nullable', 'string', 'max:255'],
             'check_in_date' => ['nullable', 'date'],
             'nights' => ['nullable', 'integer', 'min:0', 'max:180'],
@@ -177,9 +178,10 @@ class BookingController extends BaseCrmController
         $checkIn = array_key_exists('check_in_date', $validated)
             ? (! empty($validated['check_in_date']) ? Carbon::parse($validated['check_in_date']) : null)
             : $booking->check_in_date;
-        $checkOut = $checkIn ? $checkIn->copy()->addDays($nights) : $booking->check_out_date;
+        $checkOut = $checkIn ? $checkIn->copy()->addDays($nights) : null;
 
         $booking->update([
+            'confirmation_no' => array_key_exists('confirmation_no', $validated) ? $validated['confirmation_no'] : $booking->confirmation_no,
             'service_name' => ($validated['service_name'] ?? null) ?: $booking->service_name,
             'check_in_date' => $checkIn,
             'check_out_date' => $checkOut,

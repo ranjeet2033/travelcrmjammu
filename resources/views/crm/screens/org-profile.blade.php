@@ -875,7 +875,7 @@
 
         function openEditSubItemModal(id, subModule, title, desc, phone, email, billing, dest, isPrimary) {
             const form = document.getElementById('brandSubItemForm');
-            form.action = '/crm/organization/brand-items/' + id;
+            form.action = @js(route('crm.organization.brand-items.update', '__id__')).replace('__id__', id);
             document.getElementById('subItemMethod').value = 'PUT';
             document.getElementById('subItemModule').value = subModule;
             document.getElementById('subItemModalTitle').textContent =

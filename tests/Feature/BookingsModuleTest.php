@@ -58,11 +58,14 @@ class BookingsModuleTest extends TestCase
         $this->actingAs($user)->put(route('crm.bookings.update', $booking), [
             'status' => 'booked',
             'voucher_status' => 'sent',
+            'confirmation_no' => 'HOTEL-123',
             'amount' => 26000,
         ])->assertRedirect();
 
         $this->assertSame('booked', $booking->fresh()->status);
         $this->assertSame('sent', $booking->fresh()->voucher_status);
+        $this->get(route('crm.bookings.show', $booking))->assertOk()
+            ->assertSee('HOTEL-123')->assertSee('Four Points by Sheraton')->assertSee('26,000.00');
 
         $this->actingAs($user)->get(route('crm.bookings.hotels', ['tab' => 'booked']))
             ->assertOk()

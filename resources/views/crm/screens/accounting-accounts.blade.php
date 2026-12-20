@@ -79,8 +79,8 @@
   </aside>
 
   <main class="acc-main">
-    @if(session('success'))
-      <div style="background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;padding:10px 14px;border-radius:6px;margin-bottom:14px;font-size:13px;">{{ session('success') }}</div>
+    @if(session('success', session('status')))
+      <div style="background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;padding:10px 14px;border-radius:6px;margin-bottom:14px;font-size:13px;">{{ session('success', session('status')) }}</div>
     @endif
     @if($errors->any())
       <div style="background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:10px 14px;border-radius:6px;margin-bottom:14px;font-size:13px;">{{ $errors->first() }}</div>
@@ -273,7 +273,7 @@
           <div class="acc-field"><label>Currency</label><input type="text" name="currency" id="eaCurrency" maxlength="10" required></div>
           <div class="acc-field"><label>Balance</label><input type="number" step="0.01" name="balance" id="eaBalance"></div>
         </div>
-        <div class="acc-field"><label><input type="checkbox" name="is_active" value="1" id="eaActive" style="width:auto;margin-right:6px;"> Active</label></div>
+        <div class="acc-field"><label><input type="hidden" name="is_active" value="0"><input type="checkbox" name="is_active" value="1" id="eaActive" style="width:auto;margin-right:6px;"> Active</label></div>
         <div style="display:flex;gap:10px;margin-top:14px;">
           <button type="submit" class="btn-blue">Update Account</button>
           <button type="button" class="btn-outline" onclick="closeModal('editAccountModal')">Cancel</button>

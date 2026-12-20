@@ -89,9 +89,9 @@
   </aside>
 
   <main class="acc-main">
-    @if(session('success'))
+    @if(session('success', session('status')))
       <div style="background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;padding:10px 14px;border-radius:6px;margin-bottom:14px;font-size:13px;">
-        {{ session('success') }}
+        {{ session('success', session('status')) }}
       </div>
     @endif
     @if($errors->any())
@@ -150,14 +150,14 @@
             @php
               $trip = $p->trip;
               $contactLabel = $trip
-                ? ($trip->reference_id . ' • ' . ($trip->customer_name ?: 'Guest') . ($trip->destination ? ' • ' . $trip->destination : '') . ($trip->source ? ' • ' . $trip->source : ''))
+                ? ($trip->trip_code . ' • ' . ($trip->guest_name ?: 'Guest') . ($trip->destination ? ' • ' . $trip->destination : '') . ($trip->source ? ' • ' . $trip->source->name : ''))
                 : ($p->supplier ? $p->supplier->name : 'Direct Payment');
               $debitLabel = $isIncoming
-                ? (($trip ? $trip->customer_name . ' - Trip ID: ' . $trip->reference_id : 'Customer Account'))
+                ? (($trip ? $trip->guest_name . ' - Trip ID: ' . $trip->trip_code : 'Customer Account'))
                 : ($p->account ? $p->account->name : 'Main Account');
               $creditLabel = $isIncoming
-                ? ($p->account ? $p->account->name : 'ICIC - 1234')
-                : ($p->supplier ? $p->supplier->name : ($trip ? $trip->customer_name : 'Supplier'));
+                ? ($p->account ? $p->account->name : 'Unassigned')
+                : ($p->supplier ? $p->supplier->name : ($trip ? $trip->guest_name : 'Supplier'));
               $instalments = $trip ? ($tripInstalments[$trip->id] ?? []) : [];
               $totalTripPay = collect($instalments)->sum('amount') ?: (float) $p->amount;
               $paidSum = collect($instalments)->where('status', 'paid')->sum('amount');
@@ -172,6 +172,9 @@
                   <div>{{ $p->paid_at ? $p->paid_at->diffForHumans() : '—' }}</div>
                   @if($p->reference_no)
                     <div class="acc-sub">Ref: {{ $p->reference_no }}</div>
+                  @endif
+                  @if($p->proof_path)
+                    <a class="acc-link" href="{{ asset($p->proof_path) }}">Payment proof</a>
                   @endif
                 </td>
                 <td>{{ $debitLabel }}</td>
@@ -248,7 +251,7 @@
                         'dueDate' => $p->due_date ? $p->due_date->format('d M, Y') : '—',
                         'dueHuman' => $p->due_date ? $p->due_date->diffForHumans() : '',
                         'contact' => $contactLabel,
-                        'debitLabel' => $debitLabel,
+                        'counterparty' => $isIncoming ? $debitLabel : $creditLabel,
                         'accountId' => $p->account_id,
                         'totalTripPay' => $totalTripPay,
                         'paidSum' => $paidSum,
@@ -326,12 +329,12 @@
         <div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:10px;">Payment Transaction details</div>
         <div class="acc-form-grid">
           <div class="acc-field">
-            <label>Debit Account</label>
+            <label>{{ $isIncoming ? 'Debit Account' : 'Credit Account' }}</label>
             <input type="text" id="lpDebitAcc" readonly style="background:#f8fafc;">
           </div>
           <div class="acc-field">
-            <label>Credit Account</label>
-            <select name="account_id" id="lpAccountId">
+            <label>{{ $isIncoming ? 'Credit Account' : 'Debit Account' }}</label>
+            <select name="account_id" id="lpAccountId" required>
               <option value="">Select Account</option>
               @foreach($accounts as $acc)
                 <option value="{{ $acc->id }}">{{ $acc->name }} ({{ $acc->currency }})</option>
@@ -353,7 +356,7 @@
         </div>
         <div class="acc-field">
           <label>Select Payment Proof <span style="font-weight:400;color:#94a3b8;">(optional)</span></label>
-          <input type="file" name="proof" accept=".pdf,.jpg,.jpeg,.png">
+          <input type="file" name="proof_file" accept=".pdf,.jpg,.jpeg,.png">
           <div class="acc-sub">PDF must be 2MB or less and images must be 5MB or less</div>
         </div>
 
@@ -383,7 +386,7 @@
             <select name="trip_id">
               <option value="">None</option>
               @foreach($trips as $t)
-                <option value="{{ $t->id }}">{{ $t->reference_id }} - {{ $t->customer_name }}</option>
+                <option value="{{ $t->id }}">{{ $t->trip_code }} - {{ $t->guest_name }}</option>
               @endforeach
             </select>
           </div>
@@ -476,7 +479,8 @@ function openLogPaymentModal(data) {
   document.getElementById('lpDueDate').textContent = data.dueDate;
   document.getElementById('lpDueHuman').textContent = data.dueHuman;
   document.getElementById('lpContact').textContent = data.contact;
-  document.getElementById('lpDebitAcc').value = data.debitLabel;
+  document.getElementById('logPaymentForm').reset();
+  document.getElementById('lpDebitAcc').value = data.counterparty;
   document.getElementById('lpAccountId').value = data.accountId || '';
   document.getElementById('lpPaidAmount').value = Number(data.amount).toFixed(2);
 

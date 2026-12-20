@@ -142,10 +142,11 @@ class TaskController extends BaseCrmController
         $task->update([
             'title' => $validated['title'],
             'description' => $validated['description'] ?? null,
-            'due_at' => ! empty($validated['due_at']) ? Carbon::parse($validated['due_at']) : $task->due_at,
+            'due_at' => array_key_exists('due_at', $validated) ? $validated['due_at'] : $task->due_at,
             'priority' => $validated['priority'],
             'trip_id' => $validated['trip_id'] ?? null,
-            'assigned_user_id' => $validated['assigned_user_id'] ?? null,
+            'assigned_user_id' => array_key_exists('assigned_user_id', $validated)
+                ? ($validated['assigned_user_id'] ?? $request->user()->id) : $task->assigned_user_id,
             'status' => $validated['status'] ?? $task->status,
         ]);
 

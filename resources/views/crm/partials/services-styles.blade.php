@@ -11,7 +11,7 @@
   .srv-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .srv-search-box { display: flex; align-items: center; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0 10px; height: 36px; min-width: 240px; }
   .srv-search-box input { border: none; outline: none; font-size: 13px; width: 100%; background: transparent; color: #0f172a; }
-  .srv-select { height: 36px; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0 10px; font-size: 13px; background: #fff; color: #0f172a; }
+  .srv-select { height: 36px; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0 10px; font-size: 13px; background: #fff; color: #0f172a; white-space: nowrap; }
   .srv-subbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 12px; color: #64748b; }
   .srv-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 2px rgba(15,23,42,.03); }
   .srv-table { width: 100%; border-collapse: collapse; font-size: 13px; }

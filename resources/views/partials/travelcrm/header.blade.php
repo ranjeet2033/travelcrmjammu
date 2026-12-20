@@ -83,10 +83,10 @@
     <details class="" name="global-menu">
         <summary aria-label="Trips">Trips</summary>
         <div class="dropdown">
-            <a class="" href="{{ url('/screens/trips.html') }}">Trips</a>
-            <a class="" href="{{ url('/screens/trip-sales-reports.html') }}">Sales Reports</a>
-            <a class="" href="{{ url('/screens/trip-plan-requests.html') }}">Trip Plan Requests</a>
-            <a class="" href="{{ url('/screens/mail-messages.html') }}">Mail Messages</a>
+            <a class="" href="{{ route('crm.trips.index') }}">Trips</a>
+            <a class="" href="{{ route('crm.trips.sales-reports') }}">Sales Reports</a>
+            <a class="" href="{{ route('crm.trips.plan-requests') }}">Trip Plan Requests</a>
+            <a class="" href="{{ route('crm.trips.mail-messages') }}">Mail Messages</a>
         </div>
     </details>
     <details class="" name="global-menu">
@@ -97,11 +97,11 @@
             </span>
         </summary>
         <div class="dropdown">
-            <a class="" href="{{ url('/screens/hotel-bookings.html') }}">Hotel Bookings</a>
-            <a class="" href="{{ url('/screens/hotel-check-in-outs.html') }}">Hotel Check-In/Outs</a>
-            <a class="" href="{{ url('/screens/operational-bookings-calendar.html') }}">Operational Bookings</a>
-            <a class="" href="{{ url('/screens/trip-quote-bookings-diff.html') }}">Quote Bookings Diff</a>
-            <a class="" href="{{ url('/screens/visa-bookings.html') }}">Visa Bookings NEW</a>
+            <a class="" href="{{ route('crm.bookings.hotels') }}">Hotel Bookings</a>
+            <a class="" href="{{ route('crm.bookings.check-in-outs') }}">Hotel Check-In/Outs</a>
+            <a class="" href="{{ route('crm.bookings.operational-calendar') }}">Operational Bookings</a>
+            <a class="" href="{{ route('crm.trips.quote-bookings-diff') }}">Quote Bookings Diff</a>
+            <a class="" href="{{ route('crm.bookings.visa') }}">Visa Bookings NEW</a>
         </div>
     </details>
     <details class="" name="global-menu">
@@ -112,15 +112,15 @@
             </span>
         </summary>
         <div class="dropdown">
-            <a class="" href="{{ url('/screens/payments-incoming.html') }}">Incoming Payments</a>
-            <a class="" href="{{ url('/screens/payments-outgoing.html') }}">Outgoing Payments</a>
-            <a class="" href="{{ url('/screens/trip-check-in-out-reports.html') }}">Trip Check In/Out Report</a>
-            <a class="" href="{{ url('/screens/accounting-accounts.html') }}">Accounts</a>
-            <a class="" href="{{ url('/screens/accounting-transactions.html') }}">Transactions</a>
-            <a class="" href="{{ url('/screens/credit-consumption.html') }}">Credit Consumption</a>
+            <a class="" href="{{ route('crm.accounting.incoming-payments') }}">Incoming Payments</a>
+            <a class="" href="{{ route('crm.accounting.outgoing-payments') }}">Outgoing Payments</a>
+            <a class="" href="{{ route('crm.trips.check-in-out-reports') }}">Trip Check In/Out Report</a>
+            <a class="" href="{{ route('crm.accounting.accounts') }}">Accounts</a>
+            <a class="" href="{{ route('crm.accounting.transactions') }}">Transactions</a>
+            <a class="" href="{{ route('crm.accounting.credit-consumption') }}">Credit Consumption</a>
         </div>
     </details>
-    <a class="task-link" href="{{ url('/screens/all-tasks.html') }}">2</a>
+    <a class="task-link" href="{{ route('crm.tasks.index') }}">2</a>
     <div class="tripsearch">
         <input type="search" placeholder="Search for trips..." aria-label="Search for trips" list="quick-trips">
         <datalist id="quick-trips">
@@ -144,14 +144,14 @@
             </span>
         </summary>
         <div class="dropdown">
-            <a class="" href="{{ url('/screens/hotels.html') }}">Hotels</a>
-            <a class="" href="{{ url('/screens/hotel-prices.html') }}">Hotel Prices</a>
-            <a class="" href="{{ url('/screens/transport-services.html') }}">Transport</a>
-            <a class="" href="{{ url('/screens/transport-service-prices.html') }}">Transport Prices</a>
-            <a class="" href="{{ url('/screens/travel-activities.html') }}">Travel Activities</a>
-            <a class="" href="{{ url('/screens/travel-activity-prices.html') }}">Travel Activity Prices</a>
-            <a class="" href="{{ url('/screens/data-drive.html') }}">Data Drive</a>
-            <a class="" href="{{ url('/screens/visa.html') }}">Visa NEW</a>
+            <a class="" href="{{ route('crm.services.hotels') }}">Hotels</a>
+            <a class="" href="{{ route('crm.services.hotel-prices') }}">Hotel Prices</a>
+            <a class="" href="{{ route('crm.services.transport') }}">Transport</a>
+            <a class="" href="{{ route('crm.services.transport-prices') }}">Transport Prices</a>
+            <a class="" href="{{ route('crm.services.activities') }}">Travel Activities</a>
+            <a class="" href="{{ route('crm.services.activity-prices') }}">Travel Activity Prices</a>
+            <a class="" href="{{ route('crm.services.data-drive') }}">Data Drive</a>
+            <a class="" href="{{ route('crm.services.visa') }}">Visa NEW</a>
         </div>
     </details>
     <details class="" name="global-menu">
@@ -162,11 +162,11 @@
             </span>
         </summary>
         <div class="dropdown">
-            <a class="" href="{{ url('/screens/suppliers-tour-package.html') }}">Package Suppliers</a>
-            <a class="" href="{{ url('/screens/suppliers-transport.html') }}">Transport Suppliers</a>
-            <a class="" href="{{ url('/screens/suppliers-activity.html') }}">Activity Suppliers</a>
-            <a class="" href="{{ url('/screens/suppliers-hotel.html') }}">Hotel Suppliers</a>
-            <a class="" href="{{ url('/screens/suppliers-visa.html') }}">Visa Suppliers</a>
+            <a class="" href="{{ route('crm.suppliers.tour-package') }}">Package Suppliers</a>
+            <a class="" href="{{ route('crm.suppliers.transport') }}">Transport Suppliers</a>
+            <a class="" href="{{ route('crm.suppliers.activity') }}">Activity Suppliers</a>
+            <a class="" href="{{ route('crm.suppliers.hotel') }}">Hotel Suppliers</a>
+            <a class="" href="{{ route('crm.suppliers.visa') }}">Visa Suppliers</a>
         </div>
     </details>
     @php
@@ -201,9 +201,9 @@
                 </div>
             @endauth
             <a class="" href="{{ route('crm.settings.profile') }}">My Profile</a>
-            <a class="" href="{{ url('/screens/org.html') }}">Organization</a>
+            <a class="" href="{{ route('crm.organization.index') }}">Organization</a>
             <a class="" href="{{ route('travelcrm.dashboard') }}">Dashboard</a>
-            <a class="" href="{{ url('/screens/all-tasks.html') }}">All Tasks</a>
+            <a class="" href="{{ route('crm.tasks.index') }}">All Tasks</a>
             <a class="" href="{{ route('crm.notifications.index') }}">Notifications</a>
             <a class="" href="{{ url('/screens/latest-release-notes.html') }}">What’s New</a>
             @guest

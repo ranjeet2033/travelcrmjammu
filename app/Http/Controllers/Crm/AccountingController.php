@@ -13,7 +13,10 @@ use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class AccountingController extends BaseCrmController
@@ -96,105 +99,117 @@ class AccountingController extends BaseCrmController
     {
         $validated = $request->validate([
             'direction' => ['required', 'in:incoming,outgoing'],
-            'trip_id' => ['nullable', 'integer'],
-            'supplier_id' => ['nullable', 'integer'],
-            'account_id' => ['nullable', 'integer'],
+            'trip_id' => ['nullable', 'integer', 'exists:trips,id'],
+            'supplier_id' => ['nullable', 'integer', 'exists:suppliers,id'],
+            'account_id' => ['required_if:status,paid', 'nullable', 'integer', 'exists:accounts,id'],
             'amount' => ['required', 'numeric', 'min:0.01'],
             'due_date' => ['nullable', 'date'],
+            'reference_no' => ['nullable', 'string', 'max:120'],
+            'status' => ['nullable', 'in:due,upcoming,paid'],
             'notes' => ['nullable', 'string', 'max:1000'],
         ]);
 
-        if (Schema::hasTable('payments')) {
-            Payment::create([
-                'direction' => $validated['direction'],
-                'trip_id' => $validated['trip_id'] ?? null,
-                'supplier_id' => $validated['supplier_id'] ?? null,
-                'account_id' => $validated['account_id'] ?? null,
-                'amount' => $validated['amount'],
+        DB::transaction(function () use ($validated) {
+            $payment = Payment::create(array_merge($validated, [
                 'currency' => 'INR',
-                'due_date' => $validated['due_date'] ?? now()->toDateString(),
-                'status' => 'upcoming',
-                'notes' => $validated['notes'] ?? null,
-            ]);
-        }
+                'due_date' => $validated['due_date'] ?? today(),
+                'status' => $validated['status'] ?? 'upcoming',
+            ]));
 
-        return back()->with('status', 'Payment instalment scheduled.');
+            if ($payment->status === 'paid') {
+                $this->recordPayment($payment, now(), []);
+            }
+        });
+
+        return back()->with('status', ($validated['status'] ?? null) === 'paid' ? 'Payment logged successfully.' : 'Payment instalment scheduled.');
     }
 
     public function logPayment(Request $request, Payment $payment): RedirectResponse
     {
         $validated = $request->validate([
-            'account_id' => ['nullable', 'integer'],
+            'account_id' => ['nullable', 'integer', 'exists:accounts,id'],
             'paid_amount' => ['required', 'numeric', 'min:0.01'],
             'paid_at' => ['nullable', 'date'],
             'reference_no' => ['nullable', 'string', 'max:120'],
             'proof_file' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png,webp', 'max:5120'],
         ]);
 
-        $proofPath = $payment->proof_path;
-        if ($request->hasFile('proof_file')) {
-            $file = $request->file('proof_file');
-            if ($file && $file->isValid()) {
-                $dir = public_path('uploads/payments');
-                if (! is_dir($dir)) {
-                    mkdir($dir, 0755, true);
+        $file = $request->file('proof_file');
+        if ($file && $file->getMimeType() === 'application/pdf' && $file->getSize() > 2 * 1024 * 1024) {
+            throw ValidationException::withMessages(['proof_file' => 'PDF proof must be 2 MB or less.']);
+        }
+
+        $uploadedPath = null;
+        try {
+            DB::transaction(function () use ($payment, $validated, $file, &$uploadedPath) {
+                $payment = Payment::lockForUpdate()->findOrFail($payment->id);
+                if ($payment->status === 'paid') {
+                    return;
                 }
-                $ext = strtolower($file->getClientOriginalExtension() ?: 'png');
-                $filename = 'proof-'.$payment->id.'-'.uniqid('', true).'.'.$ext;
-                $file->move($dir, $filename);
-                $proofPath = 'uploads/payments/'.$filename;
+
+                $accountId = $validated['account_id'] ?? $payment->account_id;
+                if (! $accountId) {
+                    throw ValidationException::withMessages(['account_id' => 'Select an account to record this payment.']);
+                }
+
+                $attributes = [
+                    'account_id' => $accountId,
+                    'amount' => $validated['paid_amount'],
+                    'reference_no' => $validated['reference_no'] ?? $payment->reference_no,
+                ];
+                if ($file) {
+                    $name = $file->hashName();
+                    $file->move(public_path('uploads/payments'), $name);
+                    $uploadedPath = 'uploads/payments/'.$name;
+                    $attributes['proof_path'] = $uploadedPath;
+                }
+
+                $this->recordPayment($payment, Carbon::parse($validated['paid_at'] ?? 'now'), $attributes);
+            });
+        } catch (\Throwable $error) {
+            if ($uploadedPath) {
+                File::delete(public_path($uploadedPath));
             }
-        }
-
-        $paidAmount = (float) $validated['paid_amount'];
-        $paidAt = ! empty($validated['paid_at']) ? Carbon::parse($validated['paid_at']) : now();
-        $accountId = $validated['account_id'] ?? $payment->account_id;
-
-        $updatePayload = [
-            'account_id' => $accountId,
-            'amount' => $paidAmount,
-            'paid_at' => $paidAt,
-            'status' => 'paid',
-            'reference_no' => $validated['reference_no'] ?? $payment->reference_no,
-        ];
-        if (Schema::hasColumn('payments', 'proof_path')) {
-            $updatePayload['proof_path'] = $proofPath;
-            $updatePayload['is_verified'] = false;
-        }
-        $payment->update($updatePayload);
-
-        if (Schema::hasTable('transactions')) {
-            Transaction::create([
-                'account_id' => $accountId,
-                'trip_id' => $payment->trip_id,
-                'type' => $payment->direction === 'incoming' ? 'credit' : 'debit',
-                'amount' => $paidAmount,
-                'currency' => $payment->currency ?: 'INR',
-                'transaction_date' => $paidAt->toDateString(),
-                'reference_no' => $validated['reference_no'] ?? null,
-                'description' => ucfirst($payment->direction).' payment logged',
-            ]);
-        }
-
-        if ($accountId && Schema::hasTable('accounts')) {
-            $account = Account::find($accountId);
-            if ($account) {
-                $delta = $payment->direction === 'incoming' ? $paidAmount : -$paidAmount;
-                $account->update(['balance' => (float) $account->balance + $delta]);
-            }
-        }
-
-        if ($payment->direction === 'incoming' && $payment->trip) {
-            $trip = $payment->trip;
-            $newReceived = (float) $trip->received_amount + $paidAmount;
-            $trip->update([
-                'received_amount' => $newReceived,
-                'due_amount' => max(0, (float) $trip->total_amount - $newReceived),
-            ]);
+            throw $error;
         }
 
         return back()->with('status', 'Payment logged successfully.');
     }
+
+    private function recordPayment(Payment $payment, Carbon $paidAt, array $attributes): void
+    {
+        $payment->update(array_merge($attributes, [
+            'paid_at' => $paidAt,
+            'status' => 'paid',
+            'is_verified' => false,
+        ]));
+
+        $incoming = $payment->direction === 'incoming';
+        Transaction::create([
+            'account_id' => $payment->account_id,
+            'trip_id' => $payment->trip_id,
+            'type' => $incoming ? 'credit' : 'debit',
+            'amount' => $payment->amount,
+            'currency' => $payment->currency ?: 'INR',
+            'transaction_date' => $paidAt->toDateString(),
+            'reference_no' => $payment->reference_no,
+            'description' => ucfirst($payment->direction).' payment logged',
+        ]);
+
+        if ($payment->account_id) {
+            Account::whereKey($payment->account_id)->increment('balance', $incoming ? $payment->amount : -$payment->amount);
+        }
+
+        if ($incoming && $payment->trip_id) {
+            $trip = Trip::lockForUpdate()->findOrFail($payment->trip_id);
+            $received = (float) $trip->received_amount + (float) $payment->amount;
+            $trip->update([
+                'received_amount' => $received,
+                'due_amount' => max(0, (float) $trip->total_amount - $received),
+            ]);
+        }
+    }
+
 
     public function verifyPayment(Request $request, Payment $payment): RedirectResponse
     {
@@ -350,7 +365,7 @@ class AccountingController extends BaseCrmController
                 'name' => $validated['name'],
                 'type' => $validated['type'],
                 'association' => $validated['association'] ?? 'company',
-                'currency' => strtoupper($validated['currency'] ?: 'INR'),
+                'currency' => strtoupper(($validated['currency'] ?? null) ?: 'INR'),
                 'balance' => (float) ($validated['balance'] ?? 0),
                 'account_number' => $validated['account_number'] ?? null,
                 'description' => $validated['description'] ?? null,
@@ -434,23 +449,15 @@ class AccountingController extends BaseCrmController
             'description' => ['nullable', 'string', 'max:500'],
         ]);
 
-        if (Schema::hasTable('transactions')) {
-            Transaction::create([
-                'account_id' => (int) $validated['account_id'],
-                'type' => $validated['type'],
-                'amount' => $validated['amount'],
-                'currency' => 'INR',
-                'transaction_date' => $validated['transaction_date'] ?? now()->toDateString(),
-                'reference_no' => $validated['reference_no'] ?? null,
-                'description' => $validated['description'] ?? null,
-            ]);
-
-            $acc = Account::find((int) $validated['account_id']);
-            if ($acc) {
-                $delta = $validated['type'] === 'credit' ? (float) $validated['amount'] : -(float) $validated['amount'];
-                $acc->update(['balance' => (float) $acc->balance + $delta]);
-            }
-        }
+        DB::transaction(function () use ($validated) {
+            $account = Account::lockForUpdate()->findOrFail($validated['account_id']);
+            $account->transactions()->create(array_merge($validated, [
+                'currency' => $account->currency ?: 'INR',
+                'transaction_date' => $validated['transaction_date'] ?? today(),
+            ]));
+            $delta = $validated['type'] === 'credit' ? $validated['amount'] : -$validated['amount'];
+            $account->increment('balance', $delta);
+        });
 
         return back()->with('status', 'Transaction recorded.');
     }
@@ -466,33 +473,31 @@ class AccountingController extends BaseCrmController
             'reference_no' => ['nullable', 'string', 'max:120'],
         ]);
 
-        $debitAcc = Account::findOrFail((int) $validated['debit_account_id']);
-        $creditAcc = Account::findOrFail((int) $validated['credit_account_id']);
-        $occurredAt = ! empty($validated['paid_on']) ? Carbon::parse($validated['paid_on']) : now();
-
-        if (Schema::hasTable('transactions')) {
-            Transaction::create([
-                'account_id' => $debitAcc->id,
-                'type' => 'debit',
+        [$debitAcc, $creditAcc] = DB::transaction(function () use ($validated) {
+            $accounts = Account::whereKey([$validated['debit_account_id'], $validated['credit_account_id']])
+                ->orderBy('id')->lockForUpdate()->get();
+            $debitAcc = $accounts->findOrFail($validated['debit_account_id']);
+            $creditAcc = $accounts->findOrFail($validated['credit_account_id']);
+            $details = [
                 'amount' => $validated['amount'],
-                'currency' => $debitAcc->currency ?? 'INR',
-                'occurred_at' => $occurredAt,
+                'transaction_date' => $validated['paid_on'] ?? today(),
                 'reference_no' => $validated['reference_no'] ?? null,
+            ];
+            $debitAcc->transactions()->create($details + [
+                'type' => 'debit',
+                'currency' => $debitAcc->currency,
                 'description' => $validated['description'] ?? ('Transfer to '.$creditAcc->name),
             ]);
-            Transaction::create([
-                'account_id' => $creditAcc->id,
+            $creditAcc->transactions()->create($details + [
                 'type' => 'credit',
-                'amount' => $validated['amount'],
-                'currency' => $creditAcc->currency ?? 'INR',
-                'occurred_at' => $occurredAt,
-                'reference_no' => $validated['reference_no'] ?? null,
+                'currency' => $creditAcc->currency,
                 'description' => $validated['description'] ?? ('Transfer from '.$debitAcc->name),
             ]);
-        }
+            $debitAcc->decrement('balance', $validated['amount']);
+            $creditAcc->increment('balance', $validated['amount']);
 
-        $debitAcc->update(['balance' => (float) $debitAcc->balance - (float) $validated['amount']]);
-        $creditAcc->update(['balance' => (float) $creditAcc->balance + (float) $validated['amount']]);
+            return [$debitAcc, $creditAcc];
+        });
 
         return back()->with('success', 'Transaction recorded between '.$debitAcc->name.' and '.$creditAcc->name.'.');
     }

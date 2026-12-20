@@ -205,7 +205,7 @@
         }
 
         function openEditTaxModal(id, name, displayName, percentage) {
-            document.getElementById('taxTypeForm').action = '/crm/organization/tax-types/' + id;
+            document.getElementById('taxTypeForm').action = @js(route('crm.organization.tax-types.update', '__id__')).replace('__id__', id);
             document.getElementById('taxFormMethod').value = 'PUT';
             document.getElementById('taxName').value = name || '';
             document.getElementById('taxDisplayName').value = displayName || '';

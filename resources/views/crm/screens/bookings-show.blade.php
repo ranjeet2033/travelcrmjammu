@@ -42,9 +42,9 @@
         <div class="dt-card">
           <h3 style="margin:0 0 12px;font-size:15px;font-weight:700;">Booking Information</h3>
           <div style="display:grid;gap:8px;font-size:13px;">
-            <div><span style="color:#64748b;">Service Title:</span> <strong>{{ $b->title }}</strong></div>
-            <div><span style="color:#64748b;">Check-in:</span> {{ optional($b->check_in)->format('d M, Y') ?? '—' }}</div>
-            <div><span style="color:#64748b;">Check-out:</span> {{ optional($b->check_out)->format('d M, Y') ?? '—' }}</div>
+            <div><span style="color:#64748b;">Service Title:</span> <strong>{{ $b->service_name }}</strong></div>
+            <div><span style="color:#64748b;">Check-in:</span> {{ optional($b->check_in_date)->format('d M, Y') ?? '—' }}</div>
+            <div><span style="color:#64748b;">Check-out:</span> {{ optional($b->check_out_date)->format('d M, Y') ?? '—' }}</div>
             <div>
               <span style="color:#64748b;">Trip:</span>
               @if($b->trip)
@@ -62,16 +62,14 @@
               @endif
             </div>
             <div><span style="color:#64748b;">Confirmation No:</span> {{ $b->confirmation_no ?: '—' }}</div>
-            <div><span style="color:#64748b;">Voucher Sent:</span> {{ $b->voucher_sent ? 'Yes' : 'No' }}</div>
+            <div><span style="color:#64748b;">Voucher Sent:</span> {{ $b->voucher_status === 'sent' ? 'Yes' : 'No' }}</div>
           </div>
         </div>
 
         <div class="dt-card">
           <h3 style="margin:0 0 12px;font-size:15px;font-weight:700;">Financials &amp; Quick Update</h3>
           <div style="display:grid;gap:8px;font-size:13px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #e2e8f0;">
-            <div style="display:flex;justify-content:space-between;"><span style="color:#64748b;">Cost Amount:</span><strong>INR {{ number_format((float) $b->cost_amount, 2) }}</strong></div>
-            <div style="display:flex;justify-content:space-between;"><span style="color:#64748b;">Sell Amount:</span><strong style="color:#1d4ed8;">INR {{ number_format((float) $b->sell_amount, 2) }}</strong></div>
-            <div style="display:flex;justify-content:space-between;"><span style="color:#64748b;">Margin:</span><strong style="color:#16a34a;">INR {{ number_format((float) $b->sell_amount - (float) $b->cost_amount, 2) }}</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span style="color:#64748b;">Booking Amount:</span><strong>INR {{ number_format((float) $b->amount, 2) }}</strong></div>
           </div>
 
           <form method="POST" action="{{ route('crm.bookings.update', $b) }}" style="display:grid;gap:10px;">
@@ -80,7 +78,7 @@
             <div>
               <label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;">Status</label>
               <select name="status" style="width:100%;height:36px;border:1px solid #cbd5e1;border-radius:6px;padding:0 10px;">
-                @foreach(['new', 'in_progress', 'on_hold', 'booked', 'on_trip', 'past', 'dropped', 'cancelled'] as $st)
+                @foreach(array_unique([$b->status, 'initialized', 'new', 'in_progress', 'on_hold', 'booked', 'on_trip', 'past', 'dropped', 'cancelled']) as $st)
                   <option value="{{ $st }}" @selected($b->status === $st)>{{ ucwords(str_replace('_', ' ', $st)) }}</option>
                 @endforeach
               </select>
@@ -89,7 +87,8 @@
               <label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;">Confirmation No</label>
               <input type="text" name="confirmation_no" value="{{ $b->confirmation_no }}" style="width:100%;height:36px;border:1px solid #cbd5e1;border-radius:6px;padding:0 10px;box-sizing:border-box;">
             </div>
-            <label style="font-size:13px;"><input type="checkbox" name="voucher_sent" value="1" @checked($b->voucher_sent)> Voucher Sent</label>
+            <input type="hidden" name="voucher_status" value="pending">
+            <label style="font-size:13px;"><input type="checkbox" name="voucher_status" value="sent" @checked($b->voucher_status === 'sent')> Voucher Sent</label>
             <button type="submit" style="height:36px;border:0;border-radius:6px;background:#2563eb;color:#fff;font-size:13px;font-weight:600;cursor:pointer;">Save Booking Update</button>
           </form>
         </div>

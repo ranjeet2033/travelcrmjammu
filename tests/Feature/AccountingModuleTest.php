@@ -61,6 +61,8 @@ class AccountingModuleTest extends TestCase
         $this->get(route('crm.accounting.incoming-payments', ['tab' => 'upcoming']))
             ->assertOk()
             ->assertSee('Incoming Payments')
+            ->assertSee('90577 - Mr. dilip sir')
+            ->assertSee('name="proof_file"', false)
             ->assertSee('49,840')
             ->assertSee('Log Payment');
 
@@ -104,6 +106,12 @@ class AccountingModuleTest extends TestCase
             'amount' => 49840,
             'reference_no' => 'ERT12345',
         ]);
+
+        $this->post(route('crm.accounting.payments.log', $payment), [
+            'paid_amount' => 49840,
+        ])->assertRedirect();
+        $this->assertSame(1, Transaction::where('account_id', $account->id)->count());
+        $this->assertSame('59840.00', $account->fresh()->balance);
 
         // Paid tab shows Verify button before verification
         $this->get(route('crm.accounting.incoming-payments', ['tab' => 'paid']))
@@ -156,6 +164,17 @@ class AccountingModuleTest extends TestCase
             ->assertOk()
             ->assertSee('Outgoing Payments')
             ->assertSee('12,000');
+
+        $this->post(route('crm.accounting.payments.store'), [
+            'direction' => 'outgoing',
+            'account_id' => $account->id,
+            'amount' => 300,
+            'status' => 'paid',
+            'reference_no' => 'HOTEL-ADVANCE',
+        ])->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('payments', ['reference_no' => 'HOTEL-ADVANCE', 'status' => 'paid']);
+        $this->assertDatabaseHas('transactions', ['reference_no' => 'HOTEL-ADVANCE', 'type' => 'debit']);
+        $this->assertSame('49700.00', $account->fresh()->balance);
     }
 
     public function test_accounts_crud_transactions_and_credit_consumption(): void
