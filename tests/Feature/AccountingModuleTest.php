@@ -57,7 +57,11 @@ class AccountingModuleTest extends TestCase
             'due_date' => now()->addDay(),
         ]);
 
-        // Upcoming tab shows the due payment
+        // Upcoming tab shows the due payment (also verify /crm/payments/incoming alias)
+        $this->get('/crm/payments/incoming')
+            ->assertOk()
+            ->assertSee('Incoming Payments');
+
         $this->get(route('crm.accounting.incoming-payments', ['tab' => 'upcoming']))
             ->assertOk()
             ->assertSee('Incoming Payments')
