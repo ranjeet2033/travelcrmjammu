@@ -79,20 +79,20 @@
                         @csrf
                         <div style="margin-bottom:10px;">
                             <label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;">Guest Name</label>
-                            <input name="guest_name" type="text" required style="width:100%;height:38px;border:1px solid #cbd5e1;border-radius:6px;padding:0 10px;">
+                            <input name="guest_name" type="text" required style="width:100%;height:38px;border:1px solid #cbd5e1;border-radius:6px;padding:0 10px;box-sizing:border-box;">
                         </div>
-                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
-                            <input name="email" type="email" placeholder="Email" style="height:36px;border:1px solid #cbd5e1;border-radius:6px;padding:0 10px;">
-                            <input name="phone" type="text" placeholder="Phone" style="height:36px;border:1px solid #cbd5e1;border-radius:6px;padding:0 10px;">
+                        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px;">
+                            <input name="email" type="email" placeholder="Email" style="width:100%;height:36px;border:1px solid #cbd5e1;border-radius:6px;padding:0 10px;box-sizing:border-box;">
+                            <input name="phone" type="text" placeholder="Phone" style="width:100%;height:36px;border:1px solid #cbd5e1;border-radius:6px;padding:0 10px;box-sizing:border-box;">
                         </div>
-                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
-                            <select name="destination_id" style="height:36px;border:1px solid #cbd5e1;border-radius:6px;padding:0 10px;background:#fff;">
+                        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px;">
+                            <select name="destination_id" style="width:100%;height:36px;border:1px solid #cbd5e1;border-radius:6px;padding:0 10px;background:#fff;box-sizing:border-box;">
                                 <option value="">Destination...</option>
                                 @foreach (($destinations ?? collect()) as $dest)
                                     <option value="{{ $dest->id }}">{{ $dest->name }}</option>
                                 @endforeach
                             </select>
-                            <input name="travel_date" type="date" style="height:36px;border:1px solid #cbd5e1;border-radius:6px;padding:0 10px;">
+                            <input name="travel_date" type="date" style="width:100%;height:36px;border:1px solid #cbd5e1;border-radius:6px;padding:0 10px;box-sizing:border-box;">
                         </div>
                         <div style="display:flex;gap:10px;justify-content:flex-end;">
                             <button type="button" onclick="document.getElementById('newPlanReqModal').style.display='none'" style="height:36px;padding:0 14px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;cursor:pointer;">Cancel</button>

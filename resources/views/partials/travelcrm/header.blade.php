@@ -84,6 +84,8 @@
         <summary aria-label="Trips">Trips</summary>
         <div class="dropdown">
             <a class="" href="{{ route('crm.trips.index') }}">Trips</a>
+            <a class="" href="{{ route('crm.trips.quotes') }}">Packages &amp; Quotes</a>
+            <a class="" href="{{ route('crm.trips.quotes.builder') }}">Create Package / Itinerary</a>
             <a class="" href="{{ route('crm.trips.sales-reports') }}">Sales Reports</a>
             <a class="" href="{{ route('crm.trips.plan-requests') }}">Trip Plan Requests</a>
             <a class="" href="{{ route('crm.trips.mail-messages') }}">Mail Messages</a>

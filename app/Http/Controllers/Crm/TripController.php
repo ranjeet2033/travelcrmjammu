@@ -4,10 +4,14 @@ namespace App\Http\Controllers\Crm;
 
 use App\Models\Booking;
 use App\Models\Destination;
+use App\Models\Hotel;
 use App\Models\MailMessage;
+use App\Models\Organization;
 use App\Models\OrganizationItem;
 use App\Models\Tag;
 use App\Models\Task;
+use App\Models\TransportService;
+use App\Models\TravelActivity;
 use App\Models\Trip;
 use App\Models\TripPlanRequest;
 use App\Models\TripQuote;
@@ -405,6 +409,46 @@ class TripController extends BaseCrmController
         ]);
     }
 
+    public function quoteBuilder(Request $request): View
+    {
+        $tripId = $request->query('trip_id');
+        $selectedTrip = $tripId ? Trip::find((int) $tripId) : null;
+
+        return $this->renderScreen('package-itinerary-builder', [
+            'quote' => null,
+            'selectedTrip' => $selectedTrip,
+            'trips' => $this->safeCollection('trips', fn () => Trip::latest()->take(100)->get(['id', 'trip_code', 'guest_name', 'destination', 'nights', 'adults', 'children'])),
+            'hotels' => $this->safeCollection('hotels', fn () => Hotel::orderBy('name')->get(['id', 'name', 'city', 'meal_plan'])),
+            'transports' => $this->safeCollection('transport_services', fn () => TransportService::orderBy('title')->get(['id', 'title', 'capacity'])),
+            'activities' => $this->safeCollection('travel_activities', fn () => TravelActivity::orderBy('title')->get(['id', 'title', 'duration'])),
+        ]);
+    }
+
+    public function editItinerary(TripQuote $quote): View
+    {
+        $quote->load('trip');
+
+        return $this->renderScreen('package-itinerary-builder', [
+            'quote' => $quote,
+            'selectedTrip' => $quote->trip,
+            'trips' => $this->safeCollection('trips', fn () => Trip::latest()->take(100)->get(['id', 'trip_code', 'guest_name', 'destination', 'nights', 'adults', 'children'])),
+            'hotels' => $this->safeCollection('hotels', fn () => Hotel::orderBy('name')->get(['id', 'name', 'city', 'meal_plan'])),
+            'transports' => $this->safeCollection('transport_services', fn () => TransportService::orderBy('title')->get(['id', 'title', 'capacity'])),
+            'activities' => $this->safeCollection('travel_activities', fn () => TravelActivity::orderBy('title')->get(['id', 'title', 'duration'])),
+        ]);
+    }
+
+    public function previewQuote(TripQuote $quote): View
+    {
+        $quote->load('trip');
+        $organization = Schema::hasTable('organizations') ? Organization::first() : null;
+
+        return $this->renderScreen('package-itinerary-preview', [
+            'quote' => $quote,
+            'organization' => $organization,
+        ]);
+    }
+
     public function storeQuote(Request $request): RedirectResponse
     {
         $validated = $request->validate([
@@ -413,27 +457,112 @@ class TripController extends BaseCrmController
             'total_amount' => ['required', 'numeric', 'min:0'],
             'valid_until' => ['nullable', 'date'],
             'status' => ['nullable', 'in:draft,sent,accepted,rejected'],
+            'inclusions' => ['nullable', 'string', 'max:5000'],
+            'exclusions' => ['nullable', 'string', 'max:5000'],
+            'days' => ['nullable', 'array'],
+            'days.*.title' => ['nullable', 'string', 'max:255'],
+            'days.*.hotel' => ['nullable', 'string', 'max:255'],
+            'days.*.meal_plan' => ['nullable', 'string', 'max:60'],
+            'days.*.transport' => ['nullable', 'string', 'max:255'],
+            'days.*.activity' => ['nullable', 'string', 'max:255'],
+            'days.*.description' => ['nullable', 'string', 'max:3000'],
         ]);
+
+        $itinerary = $this->buildItineraryPayload($validated);
 
         if (Schema::hasTable('trip_quotes')) {
             $nextNum = (TripQuote::max('id') ?? 0) + 1001;
             $status = $validated['status'] ?? 'sent';
-            TripQuote::create([
+            $quote = TripQuote::create([
                 'trip_id' => (int) $validated['trip_id'],
                 'quote_code' => 'QT-'.$nextNum,
                 'title' => $validated['title'],
                 'status' => $status,
                 'total_amount' => $validated['total_amount'],
                 'valid_until' => $validated['valid_until'] ?? now()->addDays(7)->toDateString(),
+                'itinerary' => $itinerary,
             ]);
 
             $trip = Trip::find((int) $validated['trip_id']);
             if ($trip && $trip->status === 'new_query') {
                 $trip->update(['status' => 'quote_sent']);
             }
+
+            if ($request->boolean('redirect_to_preview')) {
+                return redirect()->route('crm.trips.quotes.preview', $quote)
+                    ->with('status', 'Package & itinerary created successfully.');
+            }
         }
 
-        return back()->with('status', 'Quotation created successfully.');
+        return redirect()->route('crm.trips.quotes')->with('status', 'Package & itinerary created successfully.');
+    }
+
+    public function updateItinerary(Request $request, TripQuote $quote): RedirectResponse
+    {
+        $validated = $request->validate([
+            'trip_id' => ['required', 'integer', 'exists:trips,id'],
+            'title' => ['required', 'string', 'max:255'],
+            'total_amount' => ['required', 'numeric', 'min:0'],
+            'valid_until' => ['nullable', 'date'],
+            'status' => ['nullable', 'in:draft,sent,accepted,rejected'],
+            'inclusions' => ['nullable', 'string', 'max:5000'],
+            'exclusions' => ['nullable', 'string', 'max:5000'],
+            'days' => ['nullable', 'array'],
+            'days.*.title' => ['nullable', 'string', 'max:255'],
+            'days.*.hotel' => ['nullable', 'string', 'max:255'],
+            'days.*.meal_plan' => ['nullable', 'string', 'max:60'],
+            'days.*.transport' => ['nullable', 'string', 'max:255'],
+            'days.*.activity' => ['nullable', 'string', 'max:255'],
+            'days.*.description' => ['nullable', 'string', 'max:3000'],
+        ]);
+
+        $quote->update([
+            'trip_id' => (int) $validated['trip_id'],
+            'title' => $validated['title'],
+            'status' => $validated['status'] ?? $quote->status,
+            'total_amount' => $validated['total_amount'],
+            'valid_until' => $validated['valid_until'] ?? $quote->valid_until,
+            'itinerary' => $this->buildItineraryPayload($validated),
+        ]);
+
+        if ($request->boolean('redirect_to_preview')) {
+            return redirect()->route('crm.trips.quotes.preview', $quote)
+                ->with('status', 'Package itinerary updated.');
+        }
+
+        return redirect()->route('crm.trips.quotes')->with('status', 'Package itinerary updated.');
+    }
+
+    private function buildItineraryPayload(array $validated): ?array
+    {
+        $days = collect($validated['days'] ?? [])
+            ->map(function ($day, $idx) {
+                return [
+                    'day' => $idx + 1,
+                    'title' => trim((string) ($day['title'] ?? '')),
+                    'hotel' => trim((string) ($day['hotel'] ?? '')),
+                    'meal_plan' => trim((string) ($day['meal_plan'] ?? '')),
+                    'transport' => trim((string) ($day['transport'] ?? '')),
+                    'activity' => trim((string) ($day['activity'] ?? '')),
+                    'description' => trim((string) ($day['description'] ?? '')),
+                ];
+            })
+            ->filter(fn ($d) => $d['title'] !== '' || $d['hotel'] !== '' || $d['transport'] !== '' || $d['activity'] !== '' || $d['description'] !== '')
+            ->values()
+            ->all();
+
+        $inclusions = trim((string) ($validated['inclusions'] ?? ''));
+        $exclusions = trim((string) ($validated['exclusions'] ?? ''));
+
+        if ($days === [] && $inclusions === '' && $exclusions === '') {
+            return null;
+        }
+
+        return [
+            'days' => $days,
+            'inclusions' => $inclusions,
+            'exclusions' => $exclusions,
+        ];
     }
 
     public function updateQuoteStatus(Request $request, TripQuote $quote): RedirectResponse
@@ -455,6 +584,13 @@ class TripController extends BaseCrmController
         }
 
         return back()->with('status', 'Quotation status updated.');
+    }
+
+    public function destroyQuote(TripQuote $quote): RedirectResponse
+    {
+        $quote->delete();
+
+        return redirect()->route('crm.trips.quotes')->with('status', 'Package / quotation deleted.');
     }
 
     public function salesReports(): View

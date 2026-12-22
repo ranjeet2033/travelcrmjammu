@@ -119,9 +119,12 @@
                     <div>
                         {{-- Quotations --}}
                         <div class="ts-card">
-                            <div style="display:flex;justify-content:space-between;align-items:center;">
-                                <h3 style="margin:0;font-size:15px;font-weight:700;">Quotations ({{ $t->quotes->count() }})</h3>
-                                <button type="button" class="ts-btn" onclick="document.getElementById('addQuoteModal').style.display='flex'">+ Add Quote</button>
+                            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                                <h3 style="margin:0;font-size:15px;font-weight:700;">Packages &amp; Quotations ({{ $t->quotes->count() }})</h3>
+                                <div style="display:flex;gap:8px;">
+                                    <a href="{{ route('crm.trips.quotes.builder', ['trip_id' => $t->id]) }}" class="ts-btn" style="text-decoration:none;display:inline-flex;align-items:center;">+ Build Package &amp; Itinerary</a>
+                                    <button type="button" class="ts-btn-outline" onclick="document.getElementById('addQuoteModal').style.display='flex'">+ Quick Quote</button>
+                                </div>
                             </div>
                             <table class="ts-table">
                                 <thead>
@@ -134,7 +137,9 @@
                                             <td>{{ $qt->title }}</td>
                                             <td>INR {{ number_format((float) $qt->total_amount, 0) }}</td>
                                             <td><span class="ts-badge">{{ ucfirst($qt->status) }}</span></td>
-                                            <td style="text-align:right;">
+                                            <td style="text-align:right;white-space:nowrap;">
+                                                <a href="{{ route('crm.trips.quotes.edit-itinerary', $qt) }}" class="ts-btn-outline" style="height:28px;font-size:11.5px;margin-right:4px;">Edit Itinerary</a>
+                                                <a href="{{ route('crm.trips.quotes.preview', $qt) }}" class="ts-btn-outline" style="height:28px;font-size:11.5px;margin-right:4px;">Proposal</a>
                                                 @if ($qt->status !== 'accepted')
                                                     <form method="POST" action="{{ route('crm.trips.quotes.status', $qt) }}" style="display:inline;margin:0;">
                                                         @csrf

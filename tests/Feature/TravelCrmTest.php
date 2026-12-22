@@ -115,7 +115,7 @@ class TravelCrmTest extends TestCase
     public function test_all_blade_screens_render_successfully(): void
     {
         $screens = glob(resource_path('views/crm/screens/*.blade.php')) ?: [];
-        $this->assertCount(166, $screens);
+        $this->assertCount(168, $screens);
 
         foreach ($screens as $file) {
             $name = basename($file, '.blade.php');

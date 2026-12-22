@@ -89,7 +89,7 @@
           <div>
             <div class="na-field"><label>Name</label><input type="text" name="name" placeholder="Credit Account X-8944" required></div>
             <div class="na-field"><label>Description <span style="font-weight:400;color:#94a3b8;">(optional)</span></label><input type="text" name="description" placeholder="This account should only hold credit transactions"></div>
-            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;">
               <div class="na-field">
                 <label>Account Type</label>
                 <select name="type" required>
@@ -107,6 +107,7 @@
                   <option value="AED">AED</option>
                 </select>
               </div>
+              <div class="na-field"><label>Opening Balance <span style="font-weight:400;color:#94a3b8;">(optional)</span></label><input type="number" step="0.01" name="balance" value="0" placeholder="0.00"></div>
               <div class="na-field"><label>Assign Tags <span style="font-weight:400;color:#94a3b8;">(optional)</span></label><input type="text" name="tags" placeholder="e.g. Employee, Driver"></div>
             </div>
           </div>

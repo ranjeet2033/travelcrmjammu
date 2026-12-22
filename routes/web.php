@@ -54,8 +54,13 @@ Route::middleware('auth')->group(function () {
         Route::post('/import-csv', [TripController::class, 'importCsv'])->name('import-csv');
         Route::get('/new', [TripController::class, 'create'])->name('create');
         Route::get('/quotes', [TripController::class, 'quotes'])->name('quotes');
+        Route::get('/quotes/builder', [TripController::class, 'quoteBuilder'])->name('quotes.builder');
         Route::post('/quotes', [TripController::class, 'storeQuote'])->name('quotes.store');
+        Route::get('/quotes/{quote}/itinerary', [TripController::class, 'editItinerary'])->name('quotes.edit-itinerary');
+        Route::put('/quotes/{quote}/itinerary', [TripController::class, 'updateItinerary'])->name('quotes.update-itinerary');
+        Route::get('/quotes/{quote}/preview', [TripController::class, 'previewQuote'])->name('quotes.preview');
         Route::post('/quotes/{quote}/status', [TripController::class, 'updateQuoteStatus'])->name('quotes.status');
+        Route::delete('/quotes/{quote}', [TripController::class, 'destroyQuote'])->name('quotes.destroy');
         Route::get('/sales-reports', [TripController::class, 'salesReports'])->name('sales-reports');
         Route::get('/plan-requests', [TripController::class, 'planRequests'])->name('plan-requests');
         Route::post('/plan-requests', [TripController::class, 'storePlanRequest'])->name('plan-requests.store');
@@ -409,6 +414,8 @@ Route::middleware('auth')->group(function () {
     // Trips, Tasks, Bookings, Accounting, Services & Suppliers dynamic screen overrides
     Route::get('/screens/trips.html', [TripController::class, 'index']);
     Route::get('/screens/trips', [TripController::class, 'index']);
+    Route::get('/screens/trips-90252-quotes.html', [TripController::class, 'quotes']);
+    Route::get('/screens/trips-90252-quotes', [TripController::class, 'quotes']);
     Route::get('/screens/trip-sales-reports.html', [TripController::class, 'salesReports']);
     Route::get('/screens/trip-sales-reports', [TripController::class, 'salesReports']);
     Route::get('/screens/trip-plan-requests.html', [TripController::class, 'planRequests']);
